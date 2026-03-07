@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manuel de Cours Sûreté — Lycée François Arago</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a0e1a;
+    --deep: #0d1220;
+    --blue: #1a3a6e;
+    --accent: #1e5bdc;
+    --red: #c0392b;
+    --white: #f0f4ff;
+    --gray: #8a9ab5;
+    --light: #d0daea;
+    --card: #111827;
+    --border: rgba(30,91,220,0.25);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,14,26,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem; letter-spacing: 3px;
+    color: var(--white);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 0; list-style: none; }
+  .nav-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 0 0.8rem;
+    height: 60px; display: flex; align-items: center;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); border-bottom-color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 80px 2rem 4rem;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(30,91,220,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(30,91,220,0.07) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridSlide 20s linear infinite;
+  }
+  @keyframes gridSlide {
+    from { transform: translateY(0); }
+    to { transform: translateY(60px); }
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(30,91,220,0.18) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .badge-top {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 16px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+    position: relative; z-index: 1;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 12vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: 4px;
+    animation: fadeUp 0.8s 0.1s ease both;
+    position: relative; z-index: 1;
+  }
+  .hero h1 em {
+    font-style: normal;
+    -webkit-text-stroke: 1px var(--accent);
+    color: transparent;
+  }
+  .hero-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.2rem; font-weight: 300;
+    letter-spacing: 6px; text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 1rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+    position: relative; z-index: 1;
+  }
+  .hero-line {
+    width: 120px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin: 2rem auto;
+    animation: fadeUp 0.8s 0.3s ease both;
+    position: relative; z-index: 1;
+  }
+  .hero-desc {
+    max-width: 560px;
+    color: var(--gray); font-size: 1rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+    position: relative; z-index: 1;
+  }
+  .hero-citation {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-style: italic;
+    font-size: 1rem;
+    color: rgba(176,196,215,0.6);
+    margin-top: 1.5rem;
+    animation: fadeUp 0.8s 0.45s ease both;
+    position: relative; z-index: 1;
+  }
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.5s ease both;
+    position: relative; z-index: 1;
+  }
+  .btn-primary {
+    background: var(--accent); color: var(--white);
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase;
+    padding: 14px 32px;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: #2a6af0; transform: translateY(-2px); }
+  .btn-ghost {
+    color: var(--white);
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase;
+    padding: 13px 32px;
+    border: 1px solid rgba(255,255,255,0.2);
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .scroll-indicator {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--gray); font-size: 0.65rem; letter-spacing: 3px;
+    font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase;
+    animation: fadeUp 1s 1s ease both; z-index: 1;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%,100% { opacity: 0.3; transform: scaleY(0.8); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    position: relative; z-index: 1;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: center; flex-wrap: wrap;
+  }
+  .stat {
+    flex: 1; min-width: 180px; max-width: 240px;
+    padding: 2rem;
+    text-align: center;
+    border-right: 1px solid var(--border);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem; color: var(--accent); letter-spacing: 2px;
+  }
+  .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gray); margin-top: 2px;
+  }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; }
+  .section-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: var(--accent);
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 0.75rem;
+  }
+  .section-tag::before {
+    content: ''; display: block;
+    width: 24px; height: 1px; background: var(--accent);
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: 3px; line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .section-desc { color: var(--gray); max-width: 560px; font-size: 0.95rem; }
+
+  /* SOMMAIRE */
+  #sommaire { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1px;
+    margin-top: 3rem;
+    border: 1px solid var(--border);
+  }
+  .module-card {
+    background: var(--card);
+    padding: 1.8rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative; overflow: hidden;
+    text-decoration: none; color: inherit; display: block;
+  }
+  .module-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--accent);
+    transform: scaleY(0); transition: transform 0.25s;
+  }
+  .module-card:hover { background: #141d2f; transform: translateX(4px); }
+  .module-card:hover::before { transform: scaleY(1); }
+  .module-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.75rem; letter-spacing: 3px;
+    color: var(--accent); margin-bottom: 0.5rem;
+  }
+  .module-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem; font-weight: 600;
+    letter-spacing: 1px; margin-bottom: 0.4rem;
+  }
+  .module-desc { font-size: 0.85rem; color: var(--gray); }
+
+  /* CONTENT SECTION */
+  .content-section {
+    padding: 5rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .content-inner { max-width: 1100px; margin: 0 auto; }
+  .content-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+  .content-nav { position: sticky; top: 80px; align-self: start; }
+  .content-nav-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gray); padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+  }
+  .content-nav a {
+    display: block;
+    font-size: 0.85rem; color: var(--gray);
+    text-decoration: none; padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: color 0.2s;
+  }
+  .content-nav a:hover { color: var(--accent); }
+
+  /* ARTICLE BLOCKS */
+  .article-block {
+    margin-bottom: 3rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    scroll-margin-top: 80px;
+  }
+  .article-header {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1.2rem 1.6rem;
+    background: rgba(30,91,220,0.08);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .article-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.7rem; letter-spacing: 3px;
+    color: var(--accent); white-space: nowrap;
+    background: rgba(30,91,220,0.15);
+    border: 1px solid rgba(30,91,220,0.3);
+    padding: 3px 10px;
+  }
+  .article-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    flex: 1;
+  }
+  .article-toggle { font-size: 1.2rem; color: var(--gray); transition: transform 0.3s; }
+  .article-block.open .article-toggle { transform: rotate(45deg); }
+  .article-body {
+    padding: 1.6rem; display: none;
+    border-top: 1px solid var(--border);
+  }
+  .article-block.open .article-body { display: block; }
+  .article-body p { margin-bottom: 1rem; font-size: 0.95rem; color: var(--light); }
+  .article-body p:last-child { margin-bottom: 0; }
+  .article-body ul, .article-body ol { margin: 0.75rem 0 1rem 1.5rem; }
+  .article-body li { font-size: 0.93rem; color: var(--light); margin-bottom: 0.4rem; }
+  .article-body h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--accent); margin: 1.5rem 0 0.5rem;
+  }
+  .article-body strong { color: var(--white); font-weight: 600; }
+
+  /* LEGAL BOX */
+  .legal-box {
+    background: rgba(30,91,220,0.07);
+    border-left: 3px solid var(--accent);
+    padding: 1rem 1.2rem;
+    margin: 1rem 0; font-size: 0.9rem;
+  }
+  .legal-box strong {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--accent);
+    display: block; margin-bottom: 0.4rem;
+  }
+  .legal-box p { color: var(--light); font-style: italic; margin: 0; }
+  .warning-box {
+    background: rgba(192,57,43,0.1);
+    border-left: 3px solid var(--red);
+    padding: 1rem 1.2rem;
+    margin: 1rem 0; font-size: 0.9rem;
+  }
+  .warning-box strong {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--red);
+    display: block; margin-bottom: 0.4rem;
+  }
+  .warning-box p { color: var(--light); margin: 0; }
+  .info-box {
+    background: rgba(30,91,220,0.05);
+    border: 1px solid var(--border);
+    padding: 1rem 1.2rem;
+    margin: 1rem 0; font-size: 0.9rem;
+  }
+  .info-box p { color: var(--light); margin: 0; font-style: italic; }
+
+  /* TABLE */
+  .table-wrapper { overflow-x: auto; margin: 1rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th {
+    background: rgba(30,91,220,0.15);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--accent);
+    padding: 10px 14px; text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: var(--light); vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* DESC METHOD */
+  .desc-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0;
+  }
+  .desc-card {
+    background: rgba(30,91,220,0.06);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 1rem 1.2rem;
+  }
+  .desc-letter {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; color: var(--accent); line-height: 1;
+  }
+  .desc-word {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase; color: var(--gray);
+    margin-bottom: 0.5rem;
+  }
+  .desc-text { font-size: 0.85rem; color: var(--light); }
+  .desc-example { font-size: 0.82rem; color: var(--gray); font-style: italic; margin-top: 0.4rem; }
+
+  /* FICHES */
+  #fiches { padding: 5rem 2rem; border-top: 1px solid var(--border); }
+  .fiches-inner { max-width: 1100px; margin: 0 auto; }
+  .fiches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .fiche-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+    position: relative; overflow: hidden;
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+  .fiche-card::after {
+    content: '';
+    position: absolute; bottom: 0; right: 0;
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, transparent 50%, rgba(30,91,220,0.1) 50%);
+    transition: all 0.25s;
+  }
+  .fiche-card:hover { border-color: rgba(30,91,220,0.5); transform: translateY(-3px); }
+  .fiche-card:hover::after { width: 80px; height: 80px; background: linear-gradient(135deg, transparent 50%, rgba(30,91,220,0.2) 50%); }
+  .fiche-icon { font-size: 1.8rem; margin-bottom: 1rem; display: block; }
+  .fiche-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .fiche-summary { font-size: 0.85rem; color: var(--gray); }
+
+  /* FICHE DETAIL */
+  .fiche-detail {
+    padding: 5rem 2rem; border-top: 1px solid var(--border);
+  }
+  .fiche-detail-inner { max-width: 1100px; margin: 0 auto; }
+
+  /* PFMP */
+  #pfmp { padding: 5rem 2rem; border-top: 1px solid var(--border); }
+  .pfmp-inner { max-width: 1100px; margin: 0 auto; }
+  .pfmp-track {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1px; margin-top: 3rem;
+    border: 1px solid var(--border);
+  }
+  .pfmp-card {
+    background: var(--card);
+    padding: 2rem;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+  .pfmp-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem; color: rgba(30,91,220,0.2);
+    line-height: 1; margin-bottom: 0.5rem;
+  }
+  .pfmp-type {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .pfmp-desc { font-size: 0.85rem; color: var(--gray); margin-bottom: 0.8rem; }
+  .pfmp-badge {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase;
+    background: rgba(30,91,220,0.15);
+    border: 1px solid var(--border);
+    color: var(--accent); padding: 2px 8px;
+    margin-top: 0.8rem;
+  }
+  .pfmp-missions { margin-top: 1rem; }
+  .pfmp-missions h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gray); margin-bottom: 0.5rem;
+  }
+  .pfmp-missions ul { list-style: none; padding: 0; }
+  .pfmp-missions li {
+    font-size: 0.78rem; color: var(--light);
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; align-items: flex-start; gap: 6px;
+  }
+  .pfmp-missions li::before { content: '›'; color: var(--accent); flex-shrink: 0; }
+
+  /* ARTICLES TABLE */
+  #articles-table { padding: 5rem 2rem; border-top: 1px solid var(--border); }
+  .articles-inner { max-width: 1100px; margin: 0 auto; }
+  .articles-tabs {
+    display: flex; flex-wrap: wrap; gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-top: 2.5rem;
+  }
+  .tab-btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gray); background: none; border: none; cursor: pointer;
+    padding: 12px 20px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover { color: var(--white); border-bottom-color: var(--accent); }
+  .tab-content { display: none; padding-top: 1.5rem; }
+  .tab-content.active { display: block; }
+
+  /* DEONTOLOGIE */
+  #deontologie { padding: 5rem 2rem; border-top: 1px solid var(--border); }
+  .deonto-inner { max-width: 900px; margin: 0 auto; }
+  .deonto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; gap: 1px;
+    margin-top: 3rem; border: 1px solid var(--border);
+  }
+  .deonto-article {
+    background: var(--card);
+    padding: 1.5rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .deonto-article-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.7rem; letter-spacing: 3px;
+    color: var(--accent); margin-bottom: 0.5rem;
+  }
+  .deonto-article-text { font-size: 0.88rem; color: var(--light); }
+
+  /* CONCLUSION */
+  #conclusion {
+    padding: 6rem 2rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  #conclusion::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(30,91,220,0.1) 0%, transparent 70%);
+  }
+  .conclusion-inner { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
+  .principles {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin: 3rem 0; text-align: left;
+  }
+  .principle {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.2rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .principle-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; color: var(--accent);
+    line-height: 1; flex-shrink: 0;
+  }
+  .principle-text { font-size: 0.85rem; color: var(--light); }
+  .closing-quote {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem; font-weight: 300; letter-spacing: 1px;
+    color: var(--gray);
+    border-top: 1px solid var(--border);
+    padding-top: 2rem; margin-top: 2rem;
+    font-style: italic;
+  }
+  .engage-block {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.05rem; font-weight: 600;
+    letter-spacing: 2px; color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    margin-top: 2rem;
+    background: rgba(30,91,220,0.06);
+    text-align: left;
+    line-height: 2;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--deep);
+    border-top: 1px solid var(--border);
+    padding: 2rem; text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gray);
+  }
+  footer strong { color: var(--white); }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* MISSION SUB-SECTIONS */
+  .mission-block {
+    border: 1px solid var(--border);
+    margin-bottom: 1.5rem; overflow: hidden;
+  }
+  .mission-header {
+    padding: 0.8rem 1.2rem;
+    background: rgba(30,91,220,0.06);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .mission-header-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+  }
+  .mission-body { padding: 1.2rem 1.4rem; display: none; }
+  .mission-block.open .mission-body { display: block; }
+  .mission-block.open .article-toggle { transform: rotate(45deg); }
+  .mission-body h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--accent); margin: 1rem 0 0.4rem;
+  }
+  .mission-body ul { margin: 0 0 0.8rem 1.5rem; }
+  .mission-body li { font-size: 0.88rem; color: var(--light); margin-bottom: 0.3rem; }
+  .mission-body p { font-size: 0.9rem; color: var(--light); margin-bottom: 0.8rem; }
+  .mission-body strong { color: var(--white); }
+
+  /* ALPHA TABLE */
+  .alpha-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    border: 1px solid var(--border); margin: 1rem 0;
+  }
+  .alpha-cell {
+    background: var(--card); padding: 0.6rem 0.8rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .alpha-letter {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem; color: var(--accent);
+    min-width: 18px;
+  }
+  .alpha-word { font-size: 0.82rem; color: var(--light); }
+
+  /* CHIPS */
+  .chip-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+  .chip {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    background: rgba(30,91,220,0.15); border: 1px solid var(--border);
+    color: var(--accent); padding: 3px 10px;
+  }
+  .chip-red {
+    background: rgba(192,57,43,0.1); border-color: rgba(192,57,43,0.3);
+    color: #e74c3c;
+  }
+
+  @media (max-width: 768px) {
+    .content-layout { grid-template-columns: 1fr; }
+    .content-nav { display: none; }
+    .desc-grid { grid-template-columns: 1fr; }
+    .deonto-grid { grid-template-columns: 1fr; }
+    .principles { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .alpha-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ARAGO <span>SÉCURITÉ</span></div>
+  <ul class="nav-links">
+    <li><a href="#sommaire">Sommaire</a></li>
+    <li><a href="#deontologie">Déontologie</a></li>
+    <li><a href="#communication">Communication</a></li>
+    <li><a href="#droit">Droit</a></li>
+    <li><a href="#pfmp">PFMP</a></li>
+    <li><a href="#fiches">Fiches Mémo</a></li>
+    <li><a href="#articles-table">Articles</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="badge-top">Lycée François Arago · Arago Sécurité</div>
+  <h1>MANUEL<br><em>DE COURS</em><br>SÛRETÉ</h1>
+  <div class="hero-sub">Par B.Dol<br><br>Agents de Sûreté · Promotion<br><br><em style="font-style:italic;color:var(--accent);">Prévoir ou Subir</em></div>
+  <div class="hero-line"></div>
+  <div class="hero-desc">Guide opérationnel conçu pour les apprentis agents de sûreté du Lycée Arago. Maîtriser les fondements du métier pour obtenir la carte professionnelle.</div>
+  <div class="hero-citation">« Ça c'est mon manuel, il y en a beaucoup comme celui-là, mais lui c'est le mien. Mon manuel c'est mon vrai copain... »</div>
+  <div class="hero-cta">
+    <a href="#sommaire" class="btn-primary">Accéder au Sommaire</a>
+    <a href="#fiches" class="btn-ghost">Fiches Mémo</a>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Défiler</span>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">7</div><div class="stat-label">Codes de Déontologie</div></div>
+  <div class="stat"><div class="stat-num">30+</div><div class="stat-label">Articles de Loi</div></div>
+  <div class="stat"><div class="stat-num">7</div><div class="stat-label">Fiches Mémo</div></div>
+  <div class="stat"><div class="stat-num">4</div><div class="stat-label">PFMP Terrain</div></div>
+  <div class="stat"><div class="stat-num">3</div><div class="stat-label">Années de Formation</div></div>
+</div>
+
+<!-- SOMMAIRE -->
+<div id="sommaire">
+  <div class="reveal">
+    <div class="section-tag">Sommaire</div>
+    <h2 class="section-title">MON MANUEL DE COURS <em style="-webkit-text-stroke: 1px var(--accent); color: transparent;">SÛRETÉ</em></h2>
+    <p class="section-desc">Ce manuel n'est pas un simple livre de cours. C'est mon guide opérationnel, conçu spécialement pour les apprentis agents de sûreté du <strong>Lycée Arago</strong>. Maîtriser les fondements du métier pour obtenir la carte professionnelle délivrée par le <strong>CNAPS</strong>.</p>
+  </div>
+  <div class="modules-grid reveal">
+    <a href="#deontologie" class="module-card">
+      <div class="module-num">MODULE 01</div>
+      <div class="module-name">Code de Déontologie</div>
+      <div class="module-desc">7 articles d'engagement professionnel. La conduite irréprochable comme première arme.</div>
+    </a>
+    <a href="#introduction" class="module-card">
+      <div class="module-num">MODULE 02</div>
+      <div class="module-name">Introduction & Métier</div>
+      <div class="module-desc">Conditions CNAPS, carte professionnelle, rôle de prévention et dissuasion.</div>
+    </a>
+    <a href="#communication" class="module-card">
+      <div class="module-num">MODULE 03</div>
+      <div class="module-name">Communication</div>
+      <div class="module-desc">Communication verbale (méthode DESC), radio, alphabet phonétique, chiffres, termes de procédure.</div>
+    </a>
+    <a href="#terrain" class="module-card">
+      <div class="module-num">MODULE 04</div>
+      <div class="module-name">Missions de Terrain</div>
+      <div class="module-desc">Lieu d'exercice, rondes, compte rendu QQOQCP, rassemblements (L613-3), secours à personne.</div>
+    </a>
+    <a href="#droit" class="module-card">
+      <div class="module-num">MODULE 05</div>
+      <div class="module-name">Droit & Responsabilités</div>
+      <div class="module-desc">Responsabilité civile et pénale, infraction, légitime défense, nécessité, menottes (803 CPP).</div>
+    </a>
+    <a href="#pfmp" class="module-card">
+      <div class="module-num">MODULE 06</div>
+      <div class="module-name">PFMP</div>
+      <div class="module-desc">Sécurité Privée, Police Municipale, Police Nationale, ENP Draveil.</div>
+    </a>
+    <a href="#fiches" class="module-card">
+      <div class="module-num">MODULE 07</div>
+      <div class="module-name">Fiches Mémo</div>
+      <div class="module-desc">VIDOCQ, Périmètre, Vidéoprotection, Flagrance, Identité, GAV, Catégories d'armes.</div>
+    </a>
+    <a href="#articles-table" class="module-card">
+      <div class="module-num">RÉFÉRENCE</div>
+      <div class="module-name">Articles Cités</div>
+      <div class="module-desc">CSI, CPP, Code Pénal, Code Civil, Code de la Route, Code de la Défense.</div>
+    </a>
+  </div>
+</div>
+
+<!-- DÉONTOLOGIE -->
+<section id="deontologie">
+  <div class="deonto-inner">
+    <div class="reveal">
+      <div class="section-tag">Module 01</div>
+      <h2 class="section-title">CODE DE DÉONTOLOGIE</h2>
+      <p class="section-desc">Je viens d'entrer en formation d'agent de sûreté au sein du centre de formation <strong>Arago Sécurité</strong>. À ce titre, je m'engage :</p>
+    </div>
+    <div class="deonto-grid reveal">
+      <div class="deonto-article">
+        <div class="deonto-article-num">ARTICLE 1</div>
+        <div class="deonto-article-text">À apprendre, lire et relire mes cours quotidiennement afin de progresser avec rigueur dans mes apprentissages et ne subir aucun retard dans cette formation professionnelle exigeante.</div>
+      </div>
+      <div class="deonto-article">
+        <div class="deonto-article-num">ARTICLE 2</div>
+        <div class="deonto-article-text">À me présenter en classe chaque jour avec mon matériel scolaire : a minima une trousse comprenant des stylos (bleu et noir), un cahier ou un classeur et des feuilles, afin de pouvoir prendre des notes et réaliser les évaluations journalières dans des conditions optimales.</div>
+      </div>
+      <div class="deonto-article">
+        <div class="deonto-article-num">ARTICLE 3</div>
+        <div class="deonto-article-text">À porter ma tenue professionnelle les jours imposés, à l'entretenir avec soin et à remplacer tout élément abîmé ou devenu inadapté à ma morphologie.</div>
+      </div>
+      <div class="deonto-article">
+        <div class="deonto-article-num">ARTICLE 4</div>
+        <div class="deonto-article-text">À prendre soin du vestiaire mis à ma disposition. Je m'engage au nettoyage et à l'entretien régulier de mon placard ainsi que de la pièce dans son intégralité.</div>
+      </div>
+      <div class="deonto-article">
+        <div class="deonto-article-num">ARTICLE 5</div>
+        <div class="deonto-article-text">Considéré comme un professionnel des métiers de la sécurité dès mon premier jour de formation, je m'engage à appliquer strictement les codes de déontologie de la profession : Agent de sécurité privé, agent de police municipale, police nationale, gendarmerie, armée et sapeurs-pompiers.</div>
+      </div>
+      <div class="deonto-article">
+        <div class="deonto-article-num">ARTICLE 6</div>
+        <div class="deonto-article-text">À garder confidentielles les informations et/ou documents qui me seront fournis, y compris ce manuel.</div>
+      </div>
+      <div class="deonto-article" style="grid-column: 1 / -1;">
+        <div class="deonto-article-num">ARTICLE 7</div>
+        <div class="deonto-article-text">En cas de non-respect de ces articles, présents ou à venir, je m'engage à accepter toute sanction administrative ou disciplinaire qui me sera signifiée.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section id="introduction" class="content-section">
+  <div class="content-inner">
+    <div class="reveal">
+      <div class="section-tag">Module 02</div>
+      <h2 class="section-title">INTRODUCTION AU MÉTIER</h2>
+      <p class="section-desc">Le métier enseigné est celui d'<strong>agent de sûreté</strong>. Pour exercer, plusieurs conditions réglementaires doivent être réunies.</p>
+    </div>
+    <div class="content-layout reveal">
+      <div class="content-nav">
+        <div class="content-nav-title">Dans ce module</div>
+        <a href="#intro-conditions">Conditions d'exercice</a>
+        <a href="#intro-role">Rôle de l'agent</a>
+        <a href="#intro-equipement">Équipement obligatoire</a>
+        <a href="#intro-equipe">Travail d'équipe</a>
+      </div>
+      <div>
+        <div class="article-block" id="intro-conditions">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">CNAPS</span>
+            <span class="article-title">Conditions d'exercice de la profession</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p>Pour exercer cette profession, plusieurs conditions réglementaires doivent être réunies :</p>
+            <ul>
+              <li>Détenir un diplôme attestant la maîtrise des compétences requises.</li>
+              <li>Avoir un casier judiciaire vierge.</li>
+              <li>Ne faire l'objet d'aucune mention incompatible dans le fichier <strong>TAJ</strong> (Traitement des Antécédents Judiciaires).</li>
+              <li>Être de nationalité française ou ressortissant d'un État membre de l'Union Européenne.</li>
+            </ul>
+            <div class="legal-box">
+              <strong>Carte Professionnelle CNAPS</strong>
+              <p>Si ces conditions sont remplies, le <strong>CNAPS</strong> (Conseil National des Activités Privées de Sécurité) pourra, à ma demande, me délivrer une <strong>carte professionnelle</strong>. Celle-ci est valable 5 ans et doit être renouvelée 6 mois avant sa date d'expiration. Cette carte dématérialisée est indispensable pour travailler au sein d'une entreprise de sécurité privée.</p>
+            </div>
+          </div>
+        </div>
+        <div class="article-block" id="intro-role">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">MISSION</span>
+            <span class="article-title">Rôle de l'agent de sûreté</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p>Mon rôle en tant qu'agent de <strong>sûreté</strong> consiste à assurer la <strong>prévention</strong> et la <strong>dissuasion</strong> face aux actes de <strong>malveillance</strong>, et à <strong>intervenir</strong> si nécessaire.</p>
+            <div class="table-wrapper">
+              <table>
+                <tr><th>Terme</th><th>Définition</th></tr>
+                <tr><td><strong>Sûreté</strong></td><td>Ensemble des moyens humains et matériels mis en œuvre pour lutter contre les actes de malveillance.</td></tr>
+                <tr><td><strong>Prévention</strong></td><td>Ensemble des mesures visant à anticiper, éviter ou réduire la survenue d'actes malveillants.</td></tr>
+                <tr><td><strong>Dissuasion</strong></td><td>Action visant à décourager un adversaire ou un auteur potentiel de passer à l'acte.</td></tr>
+                <tr><td><strong>Intervention</strong></td><td>Action menée pour interrompre un acte de malveillance en cours d'exécution.</td></tr>
+                <tr><td><strong>Malveillance</strong></td><td>Volonté délibérée de nuire, s'exprimant parfois par la violence ou la malignité (ruse).</td></tr>
+              </table>
+            </div>
+            <p>Je dois également être capable, si une personne présente sur mon site se blesse, est victime d'un malaise ou d'une agression, de lui porter assistance en appliquant les gestes de secours appropriés, conformément au référentiel <strong>SST</strong> (Sauveteur Secouriste du Travail).</p>
+          </div>
+        </div>
+        <div class="article-block" id="intro-equipement">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">TERRAIN</span>
+            <span class="article-title">Équipement obligatoire</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p>Pour exécuter correctement les missions qui me sont confiées, je dois avoir sur moi en permanence :</p>
+            <ol>
+              <li><strong>Un carnet et un stylo</strong> (pour prendre des notes : consignes, heure, lieux, description d'une personne ou d'une situation…)</li>
+              <li><strong>Une montre</strong> (pour pouvoir noter l'heure exacte lors d'un incident)</li>
+              <li>Une lampe torche (inspection diverse)</li>
+              <li>Une paire de gants (intervention diverse, palpation et/ou secourisme)</li>
+            </ol>
+          </div>
+        </div>
+        <div class="article-block" id="intro-equipe">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">ÉQUIPE</span>
+            <span class="article-title">Travail d'équipe & Communication</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p>Fort heureusement, je n'agis pas seul : la sécurité est avant tout un <strong>travail d'équipe</strong> ! Je dois être capable de <strong>faire confiance</strong> à mes coéquipiers et de <strong>communiquer</strong> efficacement avec eux. Pour cela, je dois maîtriser une « <strong>ARME</strong> » essentielle : <strong>la communication</strong>.</p>
+            <ul>
+              <li><strong>Le langage verbal :</strong> pour expliquer, négocier, convaincre ou orienter une personne afin de désamorcer un conflit de manière non violente.</li>
+              <li><strong>Le langage non verbal :</strong> pour décoder les postures, anticiper un passage à l'acte ou détecter une tentative de manipulation.</li>
+              <li><strong>La procédure radio :</strong> pour transmettre des messages clairs, concis et précis à mon équipe.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNICATION -->
+<section id="communication" class="content-section">
+  <div class="content-inner">
+    <div class="reveal">
+      <div class="section-tag">Module 03</div>
+      <h2 class="section-title">COMMUNICATION</h2>
+      <p class="section-desc">Verbale, non verbale, radio : maîtriser l'information pour agir efficacement.</p>
+    </div>
+    <div class="content-layout reveal">
+      <div class="content-nav">
+        <div class="content-nav-title">Dans ce module</div>
+        <a href="#comm-verbale">Communication verbale</a>
+        <a href="#comm-desc">Méthode DESC</a>
+        <a href="#comm-radio">Communication radio</a>
+        <a href="#comm-alphabet">Alphabet radio</a>
+        <a href="#comm-chiffres">Chiffres radio</a>
+        <a href="#comm-termes">Termes de procédure</a>
+      </div>
+      <div>
+        <div class="article-block" id="comm-verbale">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">VERBAL</span>
+            <span class="article-title">La communication verbale</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p>Pour une interaction efficace, <strong>je dois impérativement respecter mon interlocuteur en restant calme, poli et courtois</strong>. L'usage du vouvoiement est obligatoire et la vulgarité proscrite (interdite).</p>
+            <div class="legal-box">
+              <strong>Formule de désamorçage</strong>
+              <p>Dans de nombreuses situations, l'emploi de la formulation suivante permet de désamorcer les tensions : <em>« Monsieur/Madame, vous avez certainement une bonne raison de… »</em></p>
+            </div>
+            <p>Si la situation ne s'apaise pas, il convient de faire preuve de fermeté, d'ajuster le ton de la voix si nécessaire et d'employer la méthode <strong>DESC</strong>.</p>
+          </div>
+        </div>
+        <div class="article-block" id="comm-desc">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">DESC</span>
+            <span class="article-title">Méthode DESC — Gestion de conflit</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p>Exemple de gestion de conflit — Refus d'accès pour billet contrefait :</p>
+            <div class="desc-grid">
+              <div class="desc-card">
+                <div class="desc-letter">D</div>
+                <div class="desc-word">Décrire les faits (Objectivité)</div>
+                <div class="desc-text">Présenter la situation de manière factuelle, sans jugement.</div>
+                <div class="desc-example">« Monsieur, je viens de scanner votre billet et le terminal indique qu'il s'agit d'une contrefaçon. Ce titre d'accès n'est pas reconnu par le système officiel. »</div>
+              </div>
+              <div class="desc-card">
+                <div class="desc-letter">E</div>
+                <div class="desc-word">Exprimer les conséquences (Clarté)</div>
+                <div class="desc-text">Expliquer l'impact des faits sur la mission.</div>
+                <div class="desc-example">« Ma mission est de garantir la validité des accès. Je ne peux donc pas vous laisser entrer. Votre insistance bloque le passage et ralentit le flux des autres spectateurs. »</div>
+              </div>
+              <div class="desc-card">
+                <div class="desc-letter">S</div>
+                <div class="desc-word">Spécifier une solution (Action attendue)</div>
+                <div class="desc-text">Proposer une issue concrète.</div>
+                <div class="desc-example">« Je vous demande de libérer l'accès. Si vous souhaitez contester cette décision, je vous invite à vous rendre au guichet "Litiges" à l'extérieur. »</div>
+              </div>
+              <div class="desc-card">
+                <div class="desc-letter">C</div>
+                <div class="desc-word">Conclure (Conséquences finales)</div>
+                <div class="desc-text">Poser le cadre légal ou l'issue finale.</div>
+                <div class="desc-example">« Si vous vous écartez maintenant, la situation en reste là. En revanche, si vous persistez à bloquer l'accès, je serai contraint de solliciter les Officiers de Police Judiciaire présents sur site pour une interpellation. »</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="article-block" id="comm-radio">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">RADIO</span>
+            <span class="article-title">La communication radio</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p>Je dois maîtriser le matériel fourni : mise en service, réglage du canal ou de la fréquence et application des procédures réglementaires.</p>
+            <ul>
+              <li><strong>Règle n°1 :</strong> Jamais de nom patronymique sur les ondes (utilisation des indicatifs).</li>
+              <li><strong>Règle n°2 :</strong> L'émetteur qui engage la communication doit la clôturer.</li>
+              <li><strong>Règle n°3 :</strong> Ne jamais interrompre une communication en cours (sauf urgence absolue).</li>
+            </ul>
+            <h4>Structure d'un message radio</h4>
+            <ol>
+              <li><strong>L'appel :</strong> [Indicatif du destinataire] de [Mon indicatif].</li>
+              <li><strong>Le message :</strong> Court, clair, précis.</li>
+              <li><strong>Le final :</strong> Pour rendre la parole (« Parlez ») ou clore l'échange (« Terminé »).</li>
+            </ol>
+            <h4>Structure d'un signalement</h4>
+            <ul>
+              <li><strong>Je suis :</strong> Identité (indicatif) et position précise (ex : "Parking B, allée 4").</li>
+              <li><strong>Je vois :</strong> Description factuelle — individus (du bas vers le haut : chaussure, pantalon, veste, tête, signes distinctifs) ou véhicules (marque, modèle, couleur, plaque) et direction de fuite.</li>
+              <li><strong>Je fais / Je demande :</strong> Actions entreprises et renforts ou secours nécessaires.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="article-block" id="comm-alphabet">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">OTAN</span>
+            <span class="article-title">L'alphabet radio (Phonétique OTAN)</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <div class="alpha-grid">
+              <div class="alpha-cell"><span class="alpha-letter">A</span><span class="alpha-word">Alpha</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">B</span><span class="alpha-word">Bravo</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">C</span><span class="alpha-word">Charlie</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">D</span><span class="alpha-word">Delta</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">E</span><span class="alpha-word">Echo</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">F</span><span class="alpha-word">Foxtrot</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">G</span><span class="alpha-word">Golf</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">H</span><span class="alpha-word">Hotel</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">I</span><span class="alpha-word">India</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">J</span><span class="alpha-word">Juliett</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">K</span><span class="alpha-word">Kilo</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">L</span><span class="alpha-word">Lima</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">M</span><span class="alpha-word">Mike</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">N</span><span class="alpha-word">November</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">O</span><span class="alpha-word">Oscar</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">P</span><span class="alpha-word">Papa</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">Q</span><span class="alpha-word">Quebec</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">R</span><span class="alpha-word">Romeo</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">S</span><span class="alpha-word">Sierra</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">T</span><span class="alpha-word">Tango</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">U</span><span class="alpha-word">Uniform</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">V</span><span class="alpha-word">Victor</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">W</span><span class="alpha-word">Whiskey</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">X</span><span class="alpha-word">X-ray</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">Y</span><span class="alpha-word">Yankee</span></div>
+              <div class="alpha-cell"><span class="alpha-letter">Z</span><span class="alpha-word">Zulu</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="article-block" id="comm-chiffres">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">CHIFFRES</span>
+            <span class="article-title">Les chiffres radio</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <div class="table-wrapper">
+              <table>
+                <tr><th>Chiffre</th><th>Code radio</th><th>Chiffre</th><th>Code radio</th></tr>
+                <tr><td><strong>0</strong></td><td>Zéro</td><td><strong>5</strong></td><td>3 et 2</td></tr>
+                <tr><td><strong>1</strong></td><td>Unité</td><td><strong>6</strong></td><td>2 fois 3</td></tr>
+                <tr><td><strong>2</strong></td><td>2 fois 1</td><td><strong>7</strong></td><td>4 et 3</td></tr>
+                <tr><td><strong>3</strong></td><td>2 et 1</td><td><strong>8</strong></td><td>2 fois 4</td></tr>
+                <tr><td><strong>4</strong></td><td>2 fois 2</td><td><strong>9</strong></td><td>5 et 4</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="article-block" id="comm-termes">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">PROCÉDURE</span>
+            <span class="article-title">Termes de procédure radio</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <div class="table-wrapper">
+              <table>
+                <tr><th>Terme</th><th>Signification</th></tr>
+                <tr><td><strong>APERÇU</strong></td><td>J'ai bien compris votre message. Je suis en mesure d'exécuter.</td></tr>
+                <tr><td><strong>ATTENDEZ</strong></td><td>Je stoppe ma transmission durant quelques secondes.</td></tr>
+                <tr><td><strong>ATTENDEZ TERMINÉ</strong></td><td>Attendez, je stoppe ma transmission pour plus de quelques secondes.</td></tr>
+                <tr><td><strong>COLLATIONNEZ</strong></td><td>Répétez-moi cette transmission en entier exactement comme vous l'avez reçue.</td></tr>
+                <tr><td><strong>CORRECT</strong></td><td>Ce que vous m'avez transmis est correct.</td></tr>
+                <tr><td><strong>JE COLLATIONNE</strong></td><td>Ce qui suit est ma réponse à votre demande de collationnement.</td></tr>
+                <tr><td><strong>J'ÉPELLE</strong></td><td>J'épelle phonétiquement le mot avant.</td></tr>
+                <tr><td><strong>JE RÉPÈTE</strong></td><td>Je répète la transmission ou la partie indiquée.</td></tr>
+                <tr><td><strong>PARLEZ</strong></td><td>Ceci est la fin de ma transmission pour vous. Je vous écoute, parlez.</td></tr>
+                <tr><td><strong>PRENEZ MESSAGE</strong></td><td>Prenez par écrit le message qui suit.</td></tr>
+                <tr><td><strong>REÇU</strong></td><td>J'ai bien reçu votre dernière transmission.</td></tr>
+                <tr><td><strong>RÉPÉTEZ</strong></td><td>Répétez… (la partie indiquée).</td></tr>
+                <tr><td><strong>SÉPARATION</strong></td><td>Indication de séparation entre le texte et les autres parties d'un message.</td></tr>
+                <tr><td><strong>TERMINÉ</strong></td><td>Ceci est la fin de ma transmission. Je n'ai plus rien à vous dire.</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSIONS DE TERRAIN -->
+<section id="terrain" class="content-section">
+  <div class="content-inner">
+    <div class="reveal">
+      <div class="section-tag">Module 04</div>
+      <h2 class="section-title">MISSIONS DE TERRAIN</h2>
+      <p class="section-desc">Lieu d'exercice, rondes, compte rendu, rassemblements, menace grave, secours à personne.</p>
+    </div>
+    <div class="content-layout reveal">
+      <div class="content-nav">
+        <div class="content-nav-title">Dans ce module</div>
+        <a href="#lieu-exercice">Lieu d'exercice</a>
+        <a href="#ronde">Mission de ronde</a>
+        <a href="#compte-rendu">Le compte rendu</a>
+        <a href="#rassemblements">L613-3 Rassemblements</a>
+        <a href="#menace-grave">L613-2 Menace grave</a>
+        <a href="#secours">Secours à personne</a>
+        <a href="#malveillance">Actes de malveillance</a>
+      </div>
+      <div>
+        <div class="article-block" id="lieu-exercice">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">Art. L613-1</span>
+            <span class="article-title">Le lieu d'exercice</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <div class="legal-box">
+              <strong>Article L613-1 CSI</strong>
+              <p>Les agents de sûreté ne peuvent exercer leurs fonctions qu'à l'intérieur des bâtiments ou dans la limite des lieux dont ils ont la garde.</p>
+            </div>
+            <p>Dès mon arrivée sur site, je dois identifier tous les accès, cheminements, ainsi que les points critiques :</p>
+            <ul>
+              <li><strong>Point dangereux :</strong> Lieu présentant un risque intrinsèque (ex : local produits chimiques, transformateur).</li>
+              <li><strong>Point sensible :</strong> Lieu convoité par les voleurs et les espions pour sa valeur ou ses données (ex : coffre-fort, serveur).</li>
+              <li><strong>Point vulnérable :</strong> Élément dont la destruction paralyserait l'activité du site (ex : centrale électrique).</li>
+            </ul>
+            <p>Pour être un agent performant, je dois agir en véritable <strong>Vidocq</strong> et repérer tous les <strong>indices ou comportements suspects</strong> afin d'anticiper les risques et de neutraliser toute menace.</p>
+          </div>
+        </div>
+        <div class="article-block" id="ronde">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">SURVEILLANCE</span>
+            <span class="article-title">La mission de ronde</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p>L'une de mes attributions principales sera d'effectuer des <strong>rondes de surveillance</strong>. C'est une mission qui consiste à parcourir un itinéraire déterminé à l'avance, en passant par des points de contrôle obligatoires (points de pointage).</p>
+            <div class="warning-box">
+              <strong>Aléatoire !</strong>
+              <p>Les rondes ne sont jamais identiques et ne s'effectuent jamais à horaires fixes. Elles doivent être <strong>aléatoires</strong> pour éviter d'être repéré ou prévisible pour un éventuel malfaiteur.</p>
+            </div>
+            <h4>5 objectifs majeurs</h4>
+            <ul>
+              <li><strong>Prévenir :</strong> Surveiller l'intégrité du site, s'assurer du respect des consignes de sécurité.</li>
+              <li><strong>Dissuader :</strong> Décourager les malfaiteurs potentiels par une présence visible et régulière.</li>
+              <li><strong>Détecter :</strong> Constater toute anomalie, identifier une intrusion, un départ d'incendie ou un vol.</li>
+              <li><strong>Informer :</strong> Rendre compte à la hiérarchie via des comptes rendus écrits et/ou des rapports.</li>
+              <li><strong>Intervenir :</strong> Agir immédiatement pour juguler le danger, protéger les biens et les personnes.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="article-block" id="compte-rendu">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">QQOQCP</span>
+            <span class="article-title">Le compte rendu</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p>Le compte rendu est la relation sommaire d'un fait, d'une mission ou d'une situation particulière. Pour être efficace, mon CR doit être :</p>
+            <ul>
+              <li><strong>BREF :</strong> Aller à l'essentiel sans phrases inutiles.</li>
+              <li><strong>FACTUEL :</strong> Je rapporte les faits tels que je les ai vus. Aucune supposition, ni interprétation personnelle.</li>
+              <li><strong>SIGNÉ :</strong> Un compte rendu est toujours signé par son rédacteur.</li>
+            </ul>
+            <h4>Structure QQOQCP</h4>
+            <div class="table-wrapper">
+              <table>
+                <tr><th>Partie</th><th>Objectif</th><th>Questions</th></tr>
+                <tr><td><strong>Introduction</strong></td><td>Poser le cadre des faits.</td><td>Qui ? Quoi ? Quand ? Où ?</td></tr>
+                <tr><td><strong>Développement</strong></td><td>Préciser les causes, le déroulement et les conséquences.</td><td>Pourquoi ? Comment ?</td></tr>
+                <tr><td><strong>Conclusion</strong></td><td>Exposer les mesures prises immédiatement et plus tard.</td><td>Quelles actions ont été menées ?</td></tr>
+              </table>
+            </div>
+            <h4>L'emploi des temps</h4>
+            <ul>
+              <li><strong>Le Passé Simple :</strong> Pour les actions brèves et soudaines (ex : « L'individu trébucha et tomba »).</li>
+              <li><strong>L'Imparfait :</strong> Pour décrire le décor et les actions qui duraient.</li>
+              <li><strong>Le Plus-que-parfait :</strong> Pour les faits antérieurs à l'action principale.</li>
+              <li><strong>Le Passé Composé :</strong> Pour les décisions prises dont les effets durent encore.</li>
+            </ul>
+            <div class="warning-box">
+              <strong>TRÈS IMPORTANT</strong>
+              <p>Un bon agent se reconnaît à la précision de ses écrits. Si mon CR est flou ou rempli de suppositions (<em>« je pense que… »</em>, <em>« il semblerait que… »</em>), il perd toute sa valeur juridique. Je dois m'en tenir aux FAITS, rien qu'aux <strong>FAITS</strong>.</p>
+            </div>
+          </div>
+        </div>
+        <div class="article-block" id="rassemblements">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">Art. L613-3</span>
+            <span class="article-title">Sécurisation des rassemblements</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p>Je vais être missionné pour effectuer des missions de filtrage et de contrôle d'accès lors d'événements sportifs, récréatifs ou culturels rassemblant <strong>plus de 300 spectateurs</strong>.</p>
+            <div class="legal-box">
+              <strong>Article L613-3 CSI</strong>
+              <p>Pour l'accès aux enceintes dans lesquelles est organisée une manifestation sportive, récréative ou culturelle rassemblant plus de 300 spectateurs, les agents peuvent procéder, sous le contrôle d'un officier de police judiciaire et avec le consentement exprès des personnes, à des palpations de sécurité. La palpation doit être effectuée par une personne de même sexe.</p>
+            </div>
+            <h4>Techniques maîtrisées</h4>
+            <ul>
+              <li><strong>L'inspection visuelle et la fouille des bagages :</strong> Je peux regarder à l'intérieur des sacs. Pour une fouille approfondie, je dois obtenir l'accord exprès de la personne.</li>
+              <li><strong>La palpation de sécurité :</strong> Recherche extérieure, au-dessus des vêtements, d'objets dangereux ou interdits. Obligatoirement par une personne de <strong>même sexe</strong> et avec son <strong>accord exprès</strong>.</li>
+              <li><strong>La détection technique :</strong> Utilisation d'un magnétomètre (raquette ou portique).</li>
+            </ul>
+            <h4>Conditions de validité</h4>
+            <ul>
+              <li><strong>Agrément spécifique :</strong> L'agent doit posséder une carte professionnelle à jour.</li>
+              <li><strong>Consentement :</strong> Le refus de se soumettre au contrôle entraîne l'interdiction d'accès au site.</li>
+              <li><strong>Contrôle de l'autorité :</strong> Ces missions s'exercent sous le contrôle d'un <strong>OPJ</strong>.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="article-block" id="menace-grave">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">Art. L613-2</span>
+            <span class="article-title">Sécurisation en cas de menace grave</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p>Je pourrais être mis en situation dans le cadre de <strong>périmètres de protection</strong> instaurés en raison d'un risque élevé d'attentat (procédures type Vigipirate).</p>
+            <div class="legal-box">
+              <strong>Article L613-2 CSI</strong>
+              <p>Les agents peuvent, en cas de circonstances particulières liées à l'existence de menaces graves pour la sécurité publique ou lorsqu'un périmètre de protection a été institué en application de l'article L226-1, procéder avec le consentement exprès des personnes à des palpations de sécurité. La palpation de sécurité doit être faite par une personne de même sexe.</p>
+            </div>
+            <h4>3 piliers à retenir</h4>
+            <ul>
+              <li><strong>Le Consentement :</strong> Je ne force jamais. Si la personne refuse, je lui interdis simplement l'accès au site.</li>
+              <li><strong>La Mixité :</strong> Femme pour femme, Homme pour homme (uniquement pour la palpation).</li>
+              <li><strong>La Finalité :</strong> Ma mission est de détecter les objets interdits (armes, bouteilles, fumigènes) pour garantir la sécurité de tous.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="article-block" id="secours">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">SST</span>
+            <span class="article-title">Le secours à personne</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p>En tant qu'agent de sûreté, je suis très souvent le premier sur les lieux : je suis le <strong>premier maillon de la chaîne des secours</strong>. Je dois respecter une chronologie stricte :</p>
+            <ul>
+              <li><strong>Le Bilan Circonstanciel (La Protection) :</strong> Analyser la situation pour déterminer s'il existe un danger et s'il est contrôlable. Porter les EPI adaptés.</li>
+              <li><strong>Le Bilan d'Urgence Vitale (L'Examen) :</strong> Évaluer l'état des fonctions vitales : neurologique (conscience), respiratoire, circulatoire (hémorragie).</li>
+              <li><strong>La Réalisation des Gestes de Secours :</strong> Techniques SST appropriées (compression, PLS, RCP avec DEA).</li>
+              <li><strong>L'Alerte (le 15 ou le 112) :</strong> Alerter ou faire alerter les secours médicalisés le plus tôt possible.</li>
+              <li><strong>L'accueil des secours :</strong> Organiser l'accueil et guider les secours extérieurs jusqu'à la victime.</li>
+              <li><strong>La Surveillance :</strong> Rester au chevet de la victime et réévaluer continuellement son état.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="article-block" id="malveillance">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">TACTIQUE</span>
+            <span class="article-title">Actes de malveillance & dilemme de l'agent</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p>Un acte de malveillance est rarement le fruit du hasard ; il est généralement préparé avec minutie selon 4 étapes :</p>
+            <ol>
+              <li><strong>La préparation :</strong> Observation du site, repérage des failles, étude des horaires des rondes.</li>
+              <li><strong>L'approche :</strong> Le malfaiteur se rapproche de sa cible, franchit les premières limites.</li>
+              <li><strong>L'action :</strong> Le passage à l'acte (vol, dégradation, intrusion).</li>
+              <li><strong>La réalisation (ou profit) :</strong> La revente du matériel volé ou l'aboutissement du projet criminel.</li>
+            </ol>
+            <div class="legal-box">
+              <strong>Dilemme de l'agent : Dissuader ou Appréhender ?</strong>
+              <p><strong>La dissuasion active :</strong> Se montrer ou déclencher un signal pour faire fuir l'individu. À ce stade, rien d'illégal n'est forcément commis : c'est une victoire de la prévention.<br><br><strong>L'appréhension :</strong> Tenter d'appréhender le malfaiteur au moment du passage à l'action. Ici, l'infraction est caractérisée, ce qui permet une réponse réglementaire ou pénale.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DROIT -->
+<section id="droit" class="content-section">
+  <div class="content-inner">
+    <div class="reveal">
+      <div class="section-tag">Module 05</div>
+      <h2 class="section-title">DROIT & RESPONSABILITÉS</h2>
+      <p class="section-desc">Responsabilité civile, pénale, infraction, légitime défense, nécessité, menottes.</p>
+    </div>
+    <div class="content-layout reveal">
+      <div class="content-nav">
+        <div class="content-nav-title">Dans ce module</div>
+        <a href="#interpeller">Interpeller / Appréhender</a>
+        <a href="#resp-civile">Responsabilité civile</a>
+        <a href="#resp-penale">Responsabilité pénale</a>
+        <a href="#infraction">Notion d'infraction</a>
+        <a href="#aggravantes">Circonstances aggravantes</a>
+        <a href="#arme">Définition d'une arme</a>
+        <a href="#auteur">Auteur, co-auteur, complice</a>
+        <a href="#tentative">La tentative</a>
+        <a href="#flagrance">La flagrance 53 CPP</a>
+        <a href="#apprehension">L'appréhension 73 CPP</a>
+        <a href="#ld-personnes">Légitime défense personnes</a>
+        <a href="#ld-biens">Légitime défense biens</a>
+        <a href="#ld-auto">Légitime défense automatique</a>
+        <a href="#necessite">État de nécessité</a>
+        <a href="#menottes">Menottes 803 CPP</a>
+      </div>
+      <div>
+
+        <div class="article-block" id="interpeller">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">Art. 73 CPP</span>
+            <span class="article-title">Interpeller / Appréhender</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p>L'objectif est double : que l'auteur soit puni par la loi (<strong>responsabilité pénale</strong>) et qu'il répare les préjudices causés (<strong>responsabilité civile</strong>).</p>
+            <h4>Interpeller</h4>
+            <p>L'interpellation est l'action de s'adresser à quelqu'un de manière directe pour lui demander des comptes. Pour l'agent de sûreté, elle est <strong>purement verbale</strong>. L'interrogatoire officiel est réservé aux forces de l'ordre.</p>
+            <h4>Appréhender</h4>
+            <p>Appréhender signifie « saisir quelqu'un, s'en rendre maître ». Cela consiste à retenir l'individu par la force physique si nécessaire, le temps strictement requis pour sa remise aux forces de l'ordre (Article 73 du CPP).</p>
+            <h4>Enchaînement opérationnel</h4>
+            <ol>
+              <li><strong>J'interpelle :</strong> Contact verbal. Je demande à l'auteur de s'expliquer, de s'arrêter ou de me suivre.</li>
+              <li><strong>J'appréhende :</strong> Si nécessaire, j'emploie la <strong>force nécessaire et proportionnée</strong> pour maintenir l'individu jusqu'à l'arrivée de la Police ou de la Gendarmerie.</li>
+            </ol>
+            <div class="warning-box">
+              <strong>Note importante</strong>
+              <p>Si j'appréhende quelqu'un sans pouvoir justifier d'un crime ou d'un délit flagrant, je risque d'être moi-même poursuivi pour "séquestration" ou "violences volontaires". <strong>Le discernement est donc ma meilleure protection.</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-block" id="resp-civile">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">Art. 1240 CC</span>
+            <span class="article-title">La responsabilité civile</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <div class="legal-box">
+              <strong>Article 1240 du Code Civil</strong>
+              <p>Tout fait quelconque de l'homme, qui cause à autrui un dommage, oblige celui par la faute duquel il est arrivé à le réparer.</p>
+            </div>
+            <p>Principe fondamental : « <strong>Qui casse, paye</strong> ». Les 3 conditions indispensables :</p>
+            <ol>
+              <li><strong>Une faute (ou un fait générateur) :</strong> Une erreur, imprudence, négligence ou acte involontaire.</li>
+              <li><strong>Un dommage (ou préjudice) :</strong> Une victime a subi une perte (matérielle, physique ou morale).</li>
+              <li><strong>Un lien de causalité :</strong> Il faut prouver que la faute a provoqué le dommage.</li>
+            </ol>
+            <h4>Les deux grands types</h4>
+            <ul>
+              <li><strong>La responsabilité contractuelle :</strong> Le dommage survient parce qu'une personne n'a pas respecté ses engagements dans un contrat.</li>
+              <li><strong>La responsabilité extracontractuelle (délictuelle) :</strong> Elle s'applique en dehors de tout contrat.</li>
+            </ul>
+            <h4>On ne répond pas que de ses propres actes</h4>
+            <ul>
+              <li><strong>Votre propre fait :</strong> Vos erreurs personnelles.</li>
+              <li><strong>Le fait d'autrui :</strong> Les parents sont responsables des dommages causés par leurs enfants mineurs ; les employeurs le sont pour leurs employés.</li>
+              <li><strong>Le fait des choses ou des animaux :</strong> Un pot de fleurs qui tombe du balcon sur une voiture, c'est vous qui réparez.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="article-block" id="resp-penale">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">Art. 121-1 CP</span>
+            <span class="article-title">La responsabilité pénale</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <div class="legal-box">
+              <strong>Article 121-1 du Code Pénal</strong>
+              <p>Nul n'est responsable pénalement que de son propre fait.</p>
+            </div>
+            <p>La responsabilité pénale vise à <strong>punir un comportement qui trouble l'ordre public</strong>. Contrairement à la responsabilité civile qui vise à réparer un dommage à une victime.</p>
+            <div class="info-box"><p>Synthèse : Si un malfaiteur casse une vitrine pour voler un bijou — <strong>Civil</strong> pour la vitre, <strong>Pénal</strong> pour la prison.</p></div>
+          </div>
+        </div>
+
+        <div class="article-block" id="infraction">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">DROIT</span>
+            <span class="article-title">La notion d'infraction</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p>L'infraction est définie comme une action (faire) ou une omission (ne pas faire) prévue et punie par la loi. Selon leur gravité, les infractions sont classées en trois catégories :</p>
+            <div class="table-wrapper">
+              <table>
+                <tr><th>Catégorie</th><th>Juridiction compétente</th><th>Sanction principale</th></tr>
+                <tr><td><strong>Contravention</strong></td><td>Tribunal de Police</td><td>Amendes (classées de 1 à 5)</td></tr>
+                <tr><td><strong>Délit</strong></td><td>Tribunal Correctionnel</td><td>Amende et prison (jusqu'à 10 ans)</td></tr>
+                <tr><td><strong>Crime</strong></td><td>Cour d'Assises</td><td>Amende et prison (> 10 ans)</td></tr>
+              </table>
+            </div>
+            <h4>Les 3 conditions de l'infraction</h4>
+            <ul>
+              <li><strong>L'élément légal :</strong> L'acte doit être écrit et sanctionné par un texte qui prévoit et sanctionne l'infraction commise. « Nul crime, nul délit ne peut être puni sans un texte de loi. »</li>
+              <li><strong>L'élément matériel :</strong> La preuve concrète que l'acte a été commis. Acte positif (commission) ou acte négatif (omission — non-assistance à personne en danger).</li>
+              <li><strong>L'élément moral :</strong> L'intention de l'auteur. Pour qu'il y ait crime ou délit, l'auteur doit avoir agi de manière libre et consciente.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="article-block" id="aggravantes">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">DROIT</span>
+            <span class="article-title">Les circonstances aggravantes</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p>Une infraction peut être considérée comme plus grave : on parle de <strong>circonstances aggravantes</strong>, entraînant des peines plus élevées.</p>
+            <h4>Principales circonstances aggravantes</h4>
+            <ul>
+              <li><strong>La vulnérabilité de la victime :</strong> Enfants, personnes âgées, en situation de handicap ou femmes enceintes.</li>
+              <li><strong>La qualité de la victime :</strong> S'en prendre à un policier, gendarme, pompier, ou agent de sécurité dans l'exercice de ses fonctions.</li>
+              <li><strong>Le lien entre l'auteur et la victime :</strong> Lien d'autorité ou de parenté (violences conjugales ou familiales).</li>
+              <li><strong>Le lieu de commission :</strong> Transports de voyageurs, abords des établissements scolaires.</li>
+              <li><strong>Le mode opératoire :</strong> En réunion (agir à plusieurs) ou avec usage d'une arme.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="article-block" id="arme">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">Art. 132-75 CP</span>
+            <span class="article-title">Définition d'une arme</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <div class="legal-box">
+              <strong>Article 132-75 du Code Pénal</strong>
+              <p>Est une arme tout objet conçu pour tuer ou blesser. Tout autre objet susceptible de présenter un danger est assimilé à une arme dès lors qu'il est utilisé pour tuer, blesser ou menacer. L'utilisation d'un animal pour tuer, blesser ou menacer est assimilée à l'usage d'une arme.</p>
+            </div>
+            <h4>Les 4 types d'arme</h4>
+            <ul>
+              <li><strong>L'arme par nature :</strong> Objet fabriqué dans le seul but de blesser ou tuer (couteau, pistolet, fusil).</li>
+              <li><strong>L'arme par destination :</strong> N'importe quel objet détourné pour menacer, blesser ou tuer (la catégorie la plus courante sur le terrain).</li>
+              <li><strong>L'arme par imitation :</strong> Objet qui ressemble à une arme réelle et crée une confusion (airsoft, pistolet à eau, etc.).</li>
+              <li><strong>L'usage d'un animal :</strong> Généralement un chien, mais aussi serpent, rat, hyène…</li>
+            </ul>
+            <div class="warning-box">
+              <strong>À retenir pour le terrain</strong>
+              <p>En tant qu'agent de sûreté, si je dois me défendre, l'utilisation du moindre objet (extincteur, chaise, lampe torche) sera qualifié par le juge comme un usage d'<strong>arme par destination</strong>. Il en va de même pour l'agresseur.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-block" id="auteur">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">Art. 121-4/7 CP</span>
+            <span class="article-title">L'auteur, le co-auteur et le complice</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <ul>
+              <li><strong>L'auteur (Art. 121-4 CP) :</strong> La personne qui commet personnellement les faits incriminés. C'est celui qui réalise l'élément matériel de l'infraction.</li>
+              <li><strong>Le co-auteur :</strong> Celui qui participe directement à la commission de l'infraction aux côtés de l'auteur et accomplit personnellement tout ou partie des actes matériels.</li>
+              <li><strong>Le complice (Art. 121-7 CP) :</strong> Celui qui n'exécute pas l'acte lui-même, mais qui y participe indirectement. Deux formes : par aide/assistance (faire le guet) ou par instigation (donner des instructions).</li>
+            </ul>
+            <div class="legal-box">
+              <strong>Règle d'or juridique (Art. 121-6 CP)</strong>
+              <p>Le complice est puni comme l'auteur. Il encourt les mêmes peines que s'il avait commis l'infraction lui-même.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-block" id="tentative">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">Art. 121-5 CP</span>
+            <span class="article-title">La tentative</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <p>Pour qu'une personne soit punissable, il n'est pas toujours nécessaire que l'infraction soit « consommée ». Si certains critères sont respectés, la <strong>simple tentative est juridiquement assimilée à l'infraction elle-même</strong> (tentative punissable).</p>
+            <h4>Conditions de la tentative punissable</h4>
+            <ul>
+              <li><strong>Un commencement d'exécution :</strong> L'auteur a accompli des actes concrets qui tendent directement à la réalisation du crime ou du délit.</li>
+              <li><strong>L'absence de désistement volontaire :</strong> L'auteur n'a pas renoncé de lui-même à poursuivre son action. S'il s'arrête à cause d'un obstacle extérieur, c'est une tentative punissable.</li>
+            </ul>
+            <div class="info-box"><p><em>Exemple concret : Un individu force la fenêtre d'un bâtiment la nuit pour voler, mais déclenche l'alarme et prend la fuite. Il n'a rien volé, mais son acte est une tentative de vol punissable.</em></p></div>
+          </div>
+        </div>
+
+        <div class="article-block" id="flagrance">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">Art. 53 CPP</span>
+            <span class="article-title">La notion de flagrance</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <div class="legal-box">
+              <strong>Article 53 du CPP</strong>
+              <p>Est qualifié crime ou délit flagrant le crime ou le délit qui se commet actuellement, ou qui vient de se commettre. Il y a aussi crime ou délit flagrant lorsque, dans un temps très voisin de l'action, la personne soupçonnée est poursuivie par la clameur publique, ou est trouvée en possession d'objets, ou présente des traces ou indices, laissant penser qu'elle a participé au crime ou au délit.</p>
+            </div>
+            <h4>Les 3 situations de flagrance</h4>
+            <ul>
+              <li><strong>Flagrance instantanée :</strong> Le crime ou délit <em>se commet actuellement</em>.</li>
+              <li><strong>Flagrance récente :</strong> Le crime ou délit <em>vient de se commettre</em>.</li>
+              <li><strong>Flagrance quasi-surpris :</strong> Dans un temps très voisin de l'action — la personne est <em>poursuivie par la clameur publique</em> ou <em>trouvée en possession d'objets suspects</em>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="article-block" id="apprehension">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">Art. 73 CPP</span>
+            <span class="article-title">L'appréhension en flagrance</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <div class="legal-box">
+              <strong>Article 73 du CPP</strong>
+              <p>Dans les cas de crime flagrant ou de délit flagrant puni d'une peine d'emprisonnement, toute personne a qualité pour en appréhender l'auteur et le conduire devant l'officier de police judiciaire le plus proche.</p>
+            </div>
+            <p>L'enquête de flagrance est contrôlée par le Procureur de la République et ne peut pas excéder <strong>8 jours</strong> (prolongation possible de 8 jours pour les crimes ou délits punis d'au moins 5 ans d'emprisonnement).</p>
+            <h4>Les limites de mon action</h4>
+            <ul>
+              <li>Je ne peux appréhender que dans le cadre d'un crime ou délit <strong>puni d'emprisonnement</strong>.</li>
+              <li>Je dois <strong>conduire immédiatement</strong> l'individu devant un OPJ.</li>
+              <li>La contrainte utilisée doit être <strong>strictement nécessaire et proportionnée</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="article-block" id="ld-personnes">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">Art. 122-5 al.1 CP</span>
+            <span class="article-title">La légitime défense des personnes</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <div class="legal-box">
+              <strong>Article 122-5 al. 1 du Code Pénal</strong>
+              <p>N'est pas pénalement responsable la personne qui, devant une atteinte injustifiée envers elle-même ou autrui, accomplit, dans le même temps, un acte commandé par la nécessité de la légitime défense d'elle-même ou d'autrui, sauf s'il y a disproportion entre les moyens de défense employés et la gravité de l'atteinte.</p>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <tr><th>Terme juridique</th><th>Explication concrète</th></tr>
+                <tr><td><strong>Atteinte injustifiée</strong></td><td>L'agresseur n'a aucun droit légal d'attaquer (ni arrestation légale, ni jeu consenti).</td></tr>
+                <tr><td><strong>Envers elle-même ou autrui</strong></td><td>Je peux me défendre moi-même ou défendre quelqu'un d'autre.</td></tr>
+                <tr><td><strong>Dans le même temps</strong></td><td>L'acte de défense et l'agression doivent être simultanés. Pas de vengeance après.</td></tr>
+                <tr><td><strong>Commandé par la nécessité</strong></td><td>La force physique est l'unique option pour stopper l'agression. La négociation n'est plus possible.</td></tr>
+                <tr><td><strong>Sauf disproportion</strong></td><td>La riposte doit être proportionnée à la menace. On ne sort pas une arme face à des claques.</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-block" id="ld-biens">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">Art. 122-5 al.2 CP</span>
+            <span class="article-title">La légitime défense des biens</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <div class="legal-box">
+              <strong>Article 122-5 al. 2 du Code Pénal</strong>
+              <p>N'est pas pénalement responsable la personne qui, pour interrompre l'exécution d'un crime ou d'un délit contre un bien, accomplit un acte de défense, autre qu'un homicide volontaire, lorsque cet acte est strictement nécessaire au but poursuivi dès lors que les moyens employés sont proportionnés à la gravité de l'infraction.</p>
+            </div>
+            <div class="warning-box">
+              <strong>Point crucial</strong>
+              <p>On n'a jamais le droit de tuer pour protéger un objet. Le décès de l'auteur n'est jamais justifiable pour un bien. La vie humaine, même celle d'un délinquant, vaut plus qu'un objet.</p>
+            </div>
+            <p><strong>La légitime défense des biens ne s'applique jamais pour une simple contravention.</strong> Elle s'applique pour un crime ou un délit (vol, dégradations "3D").</p>
+          </div>
+        </div>
+
+        <div class="article-block" id="ld-auto">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">Art. 122-6 CP</span>
+            <span class="article-title">La légitime défense automatique (présomption)</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <div class="legal-box">
+              <strong>Article 122-6 du Code Pénal</strong>
+              <p>Est présumé avoir agi en état de légitime défense celui qui accomplit l'acte :<br>1° Pour repousser, de nuit, l'entrée par effraction, violence ou ruse dans un lieu habité ;<br>2° Pour se défendre contre les auteurs de vols ou de pillages exécutés avec violence.</p>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <tr><th>Critère</th><th>Alinéa 1 (intrusion nocturne)</th><th>Alinéa 2 (vol violent)</th></tr>
+                <tr><td><strong>Objectif</strong></td><td>Repousser une intrusion</td><td>Se défendre contre un vol violent</td></tr>
+                <tr><td><strong>Lieu</strong></td><td>Lieu habité (domicile)</td><td>Tout lieu (public ou privé)</td></tr>
+                <tr><td><strong>Moment</strong></td><td>Obligatoirement de nuit</td><td>Jour ou nuit</td></tr>
+                <tr><td><strong>Condition clé</strong></td><td>Effraction, ruse ou violence</td><td>Violence exercée par l'auteur</td></tr>
+              </table>
+            </div>
+            <div class="warning-box">
+              <strong>Rappel crucial</strong>
+              <p>La présomption reste "simple" : un juge peut la renverser s'il prouve que la riposte était manifestement disproportionnée (ex : tirer dans le dos d'un voleur qui s'enfuit). Le <strong>discernement</strong> reste l'outil essentiel.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="article-block" id="necessite">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">Art. 122-7 CP</span>
+            <span class="article-title">L'état de nécessité</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <div class="legal-box">
+              <strong>Article 122-7 du Code Pénal</strong>
+              <p>N'est pas pénalement responsable la personne qui, face à un danger actuel ou imminent qui menace elle-même, autrui ou un bien, accomplit un acte nécessaire à la sauvegarde de la personne ou du bien, sauf s'il y a disproportion entre les moyens employés et la gravité de la menace.</p>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <tr><th>Terme juridique</th><th>Explication concrète</th></tr>
+                <tr><td><strong>Danger actuel ou imminent</strong></td><td>Le péril est réel et immédiat. Si je n'agis pas tout de suite, le drame arrive.</td></tr>
+                <tr><td><strong>Acte nécessaire à la sauvegarde</strong></td><td>Mon action est l'unique solution pour stopper le danger. Je n'avais aucun autre moyen légal.</td></tr>
+                <tr><td><strong>Sauf disproportion</strong></td><td>Le mal commis (ex : briser une vitre) doit être beaucoup moins grave que le mal évité (ex : un mort dans l'incendie).</td></tr>
+              </table>
+            </div>
+            <p>L'état de nécessité, c'est choisir le « <strong>moindre mal</strong> ». Mon rapport devra être ultra précis pour expliquer pourquoi j'ai dû enfreindre la loi pour éviter un drame.</p>
+          </div>
+        </div>
+
+        <div class="article-block" id="menottes">
+          <div class="article-header" onclick="toggleArticle(this)">
+            <span class="article-num">Art. 803 CPP</span>
+            <span class="article-title">Menottes et moyen d'entrave</span>
+            <span class="article-toggle">+</span>
+          </div>
+          <div class="article-body">
+            <div class="legal-box">
+              <strong>Article 803 du CPP</strong>
+              <p>Nul ne peut être soumis au port des menottes ou des entraves que s'il est considéré soit comme dangereux pour autrui ou pour lui-même, soit comme susceptible de tenter de prendre la fuite.</p>
+            </div>
+            <h4>Les 2 conditions de l'entrave</h4>
+            <ul>
+              <li><strong>Dangereux pour autrui ou pour lui-même :</strong> L'individu est violent, se débat, tente de frapper ou de se blesser lui-même.</li>
+              <li><strong>Susceptible de prendre la fuite :</strong> L'individu a déjà tenté de s'échapper ou manifeste clairement l'intention de fuir avant l'arrivée de la police.</li>
+            </ul>
+            <h4>Règles d'or du menottage</h4>
+            <ul>
+              <li><strong>La proportionnalité :</strong> Si l'individu est calme et coopératif, le menottage n'est pas nécessaire.</li>
+              <li><strong>La surveillance continue :</strong> Une personne menottée est sous ma responsabilité entière.</li>
+              <li><strong>Le passage de consigne :</strong> Dès l'arrivée des forces de l'ordre, je précise l'heure du menottage et les raisons.</li>
+              <li><strong>Le respect de la dignité :</strong> Je dois prendre toutes les mesures pour que la personne menottée ne soit pas photographiée ou filmée par des tiers.</li>
+            </ul>
+            <div class="warning-box">
+              <strong>Attention au vocabulaire !</strong>
+              <p>On ne dit pas "j'arrête" ou "j'emprisonne" quelqu'un, mais : <em>« J'ai appréhendé l'individu et je l'ai entravé pour garantir sa sécurité et la mienne en attendant votre arrivée. »</em></p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PFMP -->
+<section id="pfmp">
+  <div class="pfmp-inner">
+    <div class="reveal">
+      <div class="section-tag">Module 06</div>
+      <h2 class="section-title">PÉRIODES DE FORMATION EN MILIEU PROFESSIONNEL</h2>
+      <p class="section-desc">3 ans de formation, 4 univers de la sécurité à découvrir progressivement. En PFMP, la démarche est celle d'un véritable apprentissage.</p>
+    </div>
+    <div class="pfmp-track reveal">
+      <div class="pfmp-card">
+        <div class="pfmp-num">01</div>
+        <div class="pfmp-type">Sécurité Privée</div>
+        <div class="pfmp-desc">En centre commercial ou bâtiment privé. C'est ici que je vais réellement pratiquer le métier d'agent de sûreté et mettre en application directe les cours.</div>
+        <div class="pfmp-missions">
+          <h4>Missions</h4>
+          <ul>
+            <li>Rondes de prévention et de dissuasion</li>
+            <li>Contrôle d'accès et filtrage véhicules</li>
+            <li>Gestion des badges et visiteurs</li>
+            <li>PCS : vidéoprotection, alarmes, communication radio</li>
+            <li>Vol à l'étalage : appréhension (Art. 73 CPP)</li>
+            <li>Préservation des traces et indices</li>
+          </ul>
+        </div>
+        <div class="pfmp-badge">Centre commercial · Site privé</div>
+      </div>
+      <div class="pfmp-card">
+        <div class="pfmp-num">02</div>
+        <div class="pfmp-type">Police Municipale</div>
+        <div class="pfmp-desc">Terrain le plus complet pour observer l'application du droit. Sous l'autorité du Maire — missions de voie publique, rôle d'APJA (Art. 21 CPP).</div>
+        <div class="pfmp-missions">
+          <h4>Missions observées</h4>
+          <ul>
+            <li>Contrôle de stationnement : Zone Bleue (Art. R417-3)</li>
+            <li>Stationnement payant (Horodateur)</li>
+            <li>Véhicule "ventouse" > 7 jours (Art. R417-12)</li>
+            <li>Salubrité publique — dépôt sauvage (Art. R634-2 CP)</li>
+            <li>Marché — vendeur à la sauvette (Art. 446-1 CP)</li>
+            <li>Relevé d'identité (Art. 78-6 CPP)</li>
+          </ul>
+        </div>
+        <div class="pfmp-badge">Sous l'autorité du Maire</div>
+      </div>
+      <div class="pfmp-card">
+        <div class="pfmp-num">03</div>
+        <div class="pfmp-type">Police Nationale</div>
+        <div class="pfmp-desc">En tant qu'observateur au sein des locaux. Contrôle d'identité (Art. 78-2 CPP), enquête de flagrance, GAV (Art. 62-2), usage de la force (GTPI).</div>
+        <div class="pfmp-missions">
+          <h4>Missions observées</h4>
+          <ul>
+            <li>Contrôle d'identité en périmètre de sécurité</li>
+            <li>Palpation de sécurité (Art. R434-16 CSI)</li>
+            <li>Intervention VIF (Art. 222-13 CP)</li>
+            <li>Remise à l'OPJ — placement en GAV</li>
+          </ul>
+        </div>
+        <div class="pfmp-badge">Terminale · Observateur</div>
+      </div>
+      <div class="pfmp-card">
+        <div class="pfmp-num">04</div>
+        <div class="pfmp-type">ENP Draveil</div>
+        <div class="pfmp-desc">École Nationale de Police — formation des Gardiens de la Paix et ADS. Déontologie policière, GTPI, menottage professionnel. Sous l'autorité du Ministre de l'Intérieur.</div>
+        <div class="pfmp-missions">
+          <h4>Ce que j'observe</h4>
+          <ul>
+            <li>Déontologie policière et formation APJ/OPJ</li>
+            <li>GTPI — Gestes Techniques Professionnels d'Intervention</li>
+            <li>Usage de l'arme (Art. L435-1 CSI)</li>
+            <li>Art. 803 CPP — menottage professionnel</li>
+            <li>Simulations CPP : gel de scène, indices (Art. 54)</li>
+          </ul>
+        </div>
+        <div class="pfmp-badge">Terminale · 1 semaine</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FICHES MÉMO -->
+<section id="fiches">
+  <div class="fiches-inner">
+    <div class="reveal">
+      <div class="section-tag">Module 07</div>
+      <h2 class="section-title">FICHES MÉMO</h2>
+      <p class="section-desc">7 fiches de synthèse opérationnelle pour maîtriser les notions clés sur le terrain. Cliquez sur une fiche pour accéder au contenu détaillé.</p>
+    </div>
+    <div class="fiches-grid reveal">
+      <div class="fiche-card" onclick="scrollToFiche('fiche-vidocq')">
+        <span class="fiche-icon">🔍</span>
+        <div class="fiche-title">La méthode VIDOCQ</div>
+        <div class="fiche-summary">L'art de l'observation pour anticiper la malveillance. Penser comme l'adversaire pour identifier les points faibles.</div>
+      </div>
+      <div class="fiche-card" onclick="scrollToFiche('fiche-perimetre')">
+        <span class="fiche-icon">🚧</span>
+        <div class="fiche-title">Périmètre de sécurité - Gel des lieux</div>
+        <div class="fiche-summary">Art. 54 CPP et Art. 434-4 CP. Préserver les indices pour la manifestation de la vérité.</div>
+      </div>
+      <div class="fiche-card" onclick="scrollToFiche('fiche-video')">
+        <span class="fiche-icon">📹</span>
+        <div class="fiche-title">Vidéoprotection ou Vidéosurveillance ?</div>
+        <div class="fiche-summary">Une distinction précise selon le lieu (public CSU / privé PCS) et l'autorité qui commande.</div>
+      </div>
+      <div class="fiche-card" onclick="scrollToFiche('fiche-flagrance')">
+        <span class="fiche-icon">⚡</span>
+        <div class="fiche-title">Flagrance - Appréhension - Menottage</div>
+        <div class="fiche-summary">Les trois frères : Art. 53, 73 et 803 CPP. Sans flagrance, pas d'appréhension ; sans risque, pas de menottes.</div>
+      </div>
+      <div class="fiche-card" onclick="scrollToFiche('fiche-identite')">
+        <span class="fiche-icon">🪪</span>
+        <div class="fiche-title">Recueil, Vérification et Contrôle d'identité</div>
+        <div class="fiche-summary">3 niveaux distincts selon la qualité (OPJ/APJ, APJA, Agent de sûreté). Ne pas confondre sous peine de poursuites.</div>
+      </div>
+      <div class="fiche-card" onclick="scrollToFiche('fiche-gav')">
+        <span class="fiche-icon">🔒</span>
+        <div class="fiche-title">La Garde à Vue (GAV)</div>
+        <div class="fiche-summary">Art. 62-2 CPP. Ce qui se passe après la remise à l'OPJ. Durée, droits de la personne, lien avec mon compte rendu.</div>
+      </div>
+      <div class="fiche-card" onclick="scrollToFiche('fiche-armes')">
+        <span class="fiche-icon">🔫</span>
+        <div class="fiche-title">Les catégories d'armes</div>
+        <div class="fiche-summary">Art. R311-2 CSI — 4 catégories (A interdites, B autorisation, C déclaration, D libre). Acquérir, détenir, porter, transporter.</div>
+      </div>
+    </div>
+
+    <!-- FICHE VIDOCQ -->
+    <div class="fiche-detail reveal" id="fiche-vidocq">
+      <div class="section-tag" style="margin-top: 3rem;">Fiche Mémo</div>
+      <h3 style="font-family:'Bebas Neue';font-size:2.5rem;letter-spacing:3px;margin-bottom:1rem;">LA MÉTHODE VIDOCQ</h3>
+      <p style="color:var(--gray);margin-bottom:2rem;">Pour être un bon agent de sûreté, je ne dois pas seulement « regarder », je dois <strong style="color:var(--white);">observer</strong>. La méthode Vidocq consiste à me mettre dans la peau d'un malveillant pour identifier les points faibles d'un site.</p>
+      <div class="article-block open">
+        <div class="article-header" onclick="toggleArticle(this)">
+          <span class="article-num">PRINCIPE</span>
+          <span class="article-title">Penser comme l'adversaire</span>
+          <span class="article-toggle">+</span>
+        </div>
+        <div class="article-body" style="display:block;">
+          <p>La méthode repose sur une analyse critique du site. Je dois me poser une question simple : <strong>« Si je voulais entrer par effraction, voler ou dégrader, comment ferais-je ? »</strong></p>
+          <h4>Les 4 piliers de l'observation Vidocq</h4>
+          <ul>
+            <li><strong>L'Environnement :</strong> J'observe les abords du site. Zones d'ombre, buissons mal taillés, mobilier urbain permettant d'escalader une clôture.</li>
+            <li><strong>Les Accès (La Périphérie) :</strong> Je teste physiquement les issues. Porte coupe-feu mal fermée, fenêtre sans barreau, badge qui traîne, portail dont le verrou est fragile.</li>
+            <li><strong>L'Humain (La Faille Sociale) :</strong> J'observe le comportement des usagers. Laisse-t-on entrer quelqu'un sans badge par politesse ? Les clés sont-elles laissées sur les bureaux ?</li>
+            <li><strong>La Technique :</strong> Je vérifie l'efficacité du matériel. Angles morts pour les caméras ? Détecteurs de mouvement masqués par du stock ?</li>
+          </ul>
+          <h4>Règle des 3P</h4>
+          <div class="table-wrapper">
+            <table>
+              <tr><th>Observation (Point faible)</th><th>Moyen de défense proposé</th><th>Justification légale</th></tr>
+              <tr><td>Zone d'ombre derrière le bâtiment</td><td>Installation d'un éclairage à détection</td><td>Dissuasion et meilleure image en Vidéoprotection</td></tr>
+              <tr><td>Grillage découpé ou affaissé</td><td>Réparation immédiate et ronde renforcée</td><td>Prévention de l'intrusion (Art. 311-1 CP)</td></tr>
+              <tr><td>Badge non rendu par un ancien agent</td><td>Désactivation informatique du badge</td><td>Contrôle d'accès strict (Droit de propriété)</td></tr>
+            </table>
+          </div>
+          <h4>Mon rôle lors des rondes</h4>
+          <ul>
+            <li>Je change d'itinéraire pour ne pas être prévisible.</li>
+            <li>Je m'arrête et j'écoute les bruits suspects.</li>
+            <li>Je vérifie les scellés et les dispositifs de fermeture.</li>
+          </ul>
+          <div class="legal-box">
+            <strong>Mon engagement</strong>
+            <p>« Je suis les yeux du client. Ma vigilance est sa première ligne de défense. Si je vois la faille, le malveillant ne passera pas. » Une faille non signalée est une responsabilité engagée en cas d'incident (Art. 121-1 CP).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FICHE PÉRIMÈTRE -->
+    <div class="fiche-detail reveal" id="fiche-perimetre">
+      <div class="section-tag">Fiche Mémo</div>
+      <h3 style="font-family:'Bebas Neue';font-size:2.5rem;letter-spacing:3px;margin-bottom:1rem;">PÉRIMÈTRE DE SÉCURITÉ — GEL DES LIEUX</h3>
+      <div class="article-block open">
+        <div class="article-header" onclick="toggleArticle(this)">
+          <span class="article-num">Art. 54 CPP</span>
+          <span class="article-title">Conservation des indices</span>
+          <span class="article-toggle">+</span>
+        </div>
+        <div class="article-body" style="display:block;">
+          <p>En tant qu'agent de sûreté, je suis généralement le premier arrivé sur les lieux d'un incident. Ma mission prioritaire est de mettre en place un <strong>périmètre de sécurité</strong>. L'OPJ est garant de la scène de crime et si je pollue les indices, je peux être poursuivi pour <strong>entrave à la manifestation de la vérité</strong>.</p>
+          <div class="legal-box">
+            <strong>Article 54 CPP</strong>
+            <p>En cas de crime flagrant, l'officier de police judiciaire qui en est avisé informe immédiatement le procureur de la République, se transporte sans délai sur le lieu du crime et procède à toutes constatations utiles. Il veille à la conservation des indices susceptibles de disparaître et de tout ce qui peut servir à la manifestation de la vérité.</p>
+          </div>
+          <div class="warning-box">
+            <strong>Article 434-4 CP — Délit d'entrave</strong>
+            <p>Est puni de 3 ans d'emprisonnement et de 45 000 € d'amende le fait de modifier l'état des lieux d'un crime ou d'un délit. Lorsque les faits sont commis par une personne qui, par ses fonctions, est appelée à concourir à la manifestation de la vérité, la peine est portée à <strong>5 ans d'emprisonnement et 75 000 €</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FICHE VIDÉO -->
+    <div class="fiche-detail reveal" id="fiche-video">
+      <div class="section-tag">Fiche Mémo</div>
+      <h3 style="font-family:'Bebas Neue';font-size:2.5rem;letter-spacing:3px;margin-bottom:1rem;">VIDÉOPROTECTION OU VIDÉOSURVEILLANCE ?</h3>
+      <div class="article-block open">
+        <div class="article-header" onclick="toggleArticle(this)">
+          <span class="article-num">CSI / RGPD</span>
+          <span class="article-title">Tableau comparatif : Public vs Privé</span>
+          <span class="article-toggle">+</span>
+        </div>
+        <div class="article-body" style="display:block;">
+          <div class="table-wrapper">
+            <table>
+              <tr><th>Critères</th><th>Vidéoprotection (Public / CSU)</th><th>Vidéosurveillance (Privé / PCS)</th></tr>
+              <tr><td><strong>Lieu filmé</strong></td><td>Rue, place, enceinte ouverte au public (stade, magasin)</td><td>Bureaux, couloirs internes, zones de fret</td></tr>
+              <tr><td><strong>Acteur principal</strong></td><td>Policier Municipal (APJA) sous l'autorité du Maire</td><td>Agent de Sûreté (Carte pro CNAPS) pour un client</td></tr>
+              <tr><td><strong>Cadre légal</strong></td><td>Art. L251-1 à L255-1 du CSI — autorisation préfectorale</td><td>RGPD et Code du Travail — registre RGPD de l'entreprise</td></tr>
+              <tr><td><strong>Contrôle CNIL</strong></td><td>Interdiction de filmer l'intérieur des habitations</td><td>Interdiction de filmer les postes de travail ou zones de pause</td></tr>
+              <tr><td><strong>Information</strong></td><td>Panneau avec logo caméra obligatoire à chaque entrée</td><td>Note d'information aux salariés et affichage obligatoire</td></tr>
+              <tr><td><strong>Durée conservation</strong></td><td>En règle générale 30 jours maximum</td><td>En règle générale 30 jours maximum</td></tr>
+            </table>
+          </div>
+          <div class="warning-box">
+            <strong>Le Secret Professionnel</strong>
+            <p>Que ce soit au CSU ou au PCS, les images sont protégées. Diffuser une vidéo sur les réseaux sociaux constitue un délit passible de sanctions pénales.</p>
+          </div>
+          <div class="info-box"><p><em>« Je ne dois jamais dire à un jury d'examen que je fais de la "vidéosurveillance" dans la rue. Le mot exact est Vidéoprotection. C'est un détail qui prouve que je maîtrise le Code de la Sécurité Intérieure (CSI). »</em></p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FICHE FLAGRANCE -->
+    <div class="fiche-detail reveal" id="fiche-flagrance">
+      <div class="section-tag">Fiche Mémo</div>
+      <h3 style="font-family:'Bebas Neue';font-size:2.5rem;letter-spacing:3px;margin-bottom:1rem;">FLAGRANCE — APPRÉHENSION — MENOTTAGE</h3>
+      <div class="article-block open">
+        <div class="article-header" onclick="toggleArticle(this)">
+          <span class="article-num">Art. 53, 73, 803 CPP</span>
+          <span class="article-title">Les trois frères</span>
+          <span class="article-toggle">+</span>
+        </div>
+        <div class="article-body" style="display:block;">
+          <p>Ces trois articles sont comme trois frères. On ne peut jamais sauter une étape : <strong>sans flagrance, pas d'appréhension ; sans risque lors de l'appréhension, pas de menottes.</strong></p>
+          <div class="legal-box">
+            <strong>Art. 53 CPP — La flagrance</strong>
+            <p>Est qualifié crime ou délit flagrant le crime ou le délit qui se commet actuellement, ou qui vient de se commettre. Il y a aussi flagrance lorsque, dans un temps très voisin de l'action, la personne soupçonnée est poursuivie par la clameur publique, ou est trouvée en possession d'objets, ou présente des traces ou indices laissant penser qu'elle a participé.</p>
+          </div>
+          <div class="legal-box">
+            <strong>Art. 73 CPP — L'appréhension</strong>
+            <p>Dans les cas de crime flagrant ou de délit flagrant puni d'une peine d'emprisonnement, toute personne a qualité pour en appréhender l'auteur et le conduire devant l'officier de police judiciaire le plus proche.</p>
+          </div>
+          <div class="legal-box">
+            <strong>Art. 803 CPP — Le menottage</strong>
+            <p>Nul ne peut être soumis au port des menottes ou des entraves que s'il est considéré soit comme dangereux pour autrui ou pour lui-même, soit comme susceptible de tenter de prendre la fuite.</p>
+          </div>
+          <p>L'enquête de flagrance est contrôlée par le Procureur de la République et ne peut pas excéder une durée de <strong>8 jours</strong>. En cas d'entrave ou de menottage, toutes mesures utiles doivent être prises pour éviter qu'une personne menottée soit photographiée ou fasse l'objet d'un enregistrement audiovisuel.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FICHE IDENTITÉ -->
+    <div class="fiche-detail reveal" id="fiche-identite">
+      <div class="section-tag">Fiche Mémo</div>
+      <h3 style="font-family:'Bebas Neue';font-size:2.5rem;letter-spacing:3px;margin-bottom:1rem;">RECUEIL, VÉRIFICATION ET CONTRÔLE D'IDENTITÉ</h3>
+      <div class="article-block open">
+        <div class="article-header" onclick="toggleArticle(this)">
+          <span class="article-num">Art. 78-2 CPP</span>
+          <span class="article-title">Les 3 niveaux d'identification</span>
+          <span class="article-toggle">+</span>
+        </div>
+        <div class="article-body" style="display:block;">
+          <div class="table-wrapper">
+            <table>
+              <tr><th>Terme juridique</th><th>Qui peut le faire ?</th><th>Explication concrète</th></tr>
+              <tr><td><strong>Contrôle d'identité (78-2 CPP)</strong></td><td>Uniquement OPJ / APJ (Police Nat. / Gend.)</td><td>On oblige une personne à prouver qui elle est parce qu'on la soupçonne d'une infraction ou pour prévenir un trouble à l'ordre public.</td></tr>
+              <tr><td><strong>Relevé d'identité (78-6 CPP)</strong></td><td>Police Municipale (APJA)</td><td>L'agent de PM constate une contravention. Il demande une pièce d'identité pour remplir le PV. Si la personne refuse, il en réfère à l'OPJ.</td></tr>
+              <tr><td><strong>Recueil d'identité</strong></td><td>Agent de Sûreté / PM</td><td>Je demande simplement : « Quel est votre nom ? ». La personne répond oralement. Je n'ai aucun pouvoir de contrainte pour exiger ses papiers.</td></tr>
+            </table>
+          </div>
+          <div class="warning-box">
+            <strong>Danger juridique</strong>
+            <p>En tant qu'Agent de Sûreté, je ne fais JAMAIS de contrôle d'identité au sens de l'article 78-2. Je fais de la <strong>VÉRIFICATION D'ACCÈS</strong>. Si j'oblige quelqu'un à me donner ses papiers par la force, je commets un abus de pouvoir et je peux être poursuivi pour <strong>violence ou immixtion dans une fonction publique</strong>.</p>
+          </div>
+          <div class="legal-box">
+            <strong>Vérification d'identité (Art. 78-3 CPP)</strong>
+            <p>Si la personne refuse de justifier de son identité lors d'un contrôle, elle peut être retenue sur place ou au poste par l'OPJ pour une durée maximale de <strong>4 heures</strong> afin de procéder à des vérifications (empreintes, photos).</p>
+          </div>
+          <div class="info-box"><p><em>« Le contrôle d'identité est une arme juridique réservée à l'État. En sécurité privée, notre arme, c'est le règlement intérieur du site : pas de papiers = pas d'entrée. C'est simple et imparable. »</em></p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FICHE GAV -->
+    <div class="fiche-detail reveal" id="fiche-gav">
+      <div class="section-tag">Fiche Mémo</div>
+      <h3 style="font-family:'Bebas Neue';font-size:2.5rem;letter-spacing:3px;margin-bottom:1rem;">LA GARDE À VUE (GAV)</h3>
+      <div class="article-block open">
+        <div class="article-header" onclick="toggleArticle(this)">
+          <span class="article-num">Art. 62-2 CPP</span>
+          <span class="article-title">Ce qui se passe après ma remise à l'OPJ</span>
+          <span class="article-toggle">+</span>
+        </div>
+        <div class="article-body" style="display:block;">
+          <p>Après avoir appliqué l'Art. 73 CPP (appréhension), je remets l'individu à l'OPJ. C'est à ce moment précis que <strong>ma responsabilité s'arrête</strong> et que peut débuter la Garde à Vue.</p>
+          <h4>Objectifs de la GAV (Art. 62-2 CPP)</h4>
+          <ul>
+            <li>Permettre l'exécution des investigations (auditions, perquisitions).</li>
+            <li>Garantir la présentation de la personne devant le procureur.</li>
+            <li>Empêcher la personne de modifier les preuves ou de faire pression sur les témoins.</li>
+          </ul>
+          <h4>La durée</h4>
+          <div class="table-wrapper">
+            <table>
+              <tr><th>Situation</th><th>Durée maximale</th></tr>
+              <tr><td>Durée de base</td><td>24 heures</td></tr>
+              <tr><td>Avec prolongation (décision du Procureur)</td><td>48 heures</td></tr>
+              <tr><td>Trafic de stupéfiants ou terrorisme</td><td>96 heures, voire 144 heures</td></tr>
+            </table>
+          </div>
+          <h4>Les droits de la personne gardée à vue</h4>
+          <ul>
+            <li>Connaître le motif du placement en GAV.</li>
+            <li>Faire prévenir un proche et son employeur.</li>
+            <li>Être examinée par un médecin.</li>
+            <li>Être assistée par un avocat et par un interprète.</li>
+            <li>Garder le silence ou faire des déclarations.</li>
+          </ul>
+          <div class="legal-box">
+            <strong>Ce que je dois garder en tête</strong>
+            <p>Ma mission s'arrête au seuil du poste. La décision de l'OPJ de placer l'individu en GAV dépendra souvent de la qualité de mon <strong>Compte Rendu</strong>. Si mon écrit est précis et prouve la flagrance (Art. 53), l'OPJ aura les éléments nécessaires.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FICHE ARMES -->
+    <div class="fiche-detail reveal" id="fiche-armes">
+      <div class="section-tag">Fiche Mémo</div>
+      <h3 style="font-family:'Bebas Neue';font-size:2.5rem;letter-spacing:3px;margin-bottom:1rem;">LES CATÉGORIES D'ARMES</h3>
+      <div class="article-block open">
+        <div class="article-header" onclick="toggleArticle(this)">
+          <span class="article-num">Art. R311-2 CSI</span>
+          <span class="article-title">Le classement des 4 catégories</span>
+          <span class="article-toggle">+</span>
+        </div>
+        <div class="article-body" style="display:block;">
+          <div class="table-wrapper">
+            <table>
+              <tr><th>Catégorie</th><th>Régime</th><th>Exemples</th><th>Justificatif</th></tr>
+              <tr><td><span class="chip chip-red">A</span></td><td><strong>INTERDICTION</strong></td><td>Fusil d'assaut type Kalachnikov, lance-roquettes, armes automatiques, matériels de guerre</td><td>Sauf exceptions militaires ou musées</td></tr>
+              <tr><td><span class="chip">B</span></td><td><strong>AUTORISATION</strong></td><td>Pistolets, revolvers, armes semi-auto > 3 coups, Taser de contact</td><td>Licence de tir sportif + avis favorable de la fédération</td></tr>
+              <tr><td><span class="chip">C</span></td><td><strong>DÉCLARATION</strong></td><td>Fusils de chasse, semi-auto < 3 coups, lanceurs > 20 joules</td><td>Permis de chasser ou licence de tir sportif</td></tr>
+              <tr><td><span class="chip">D</span></td><td><strong>LIBRE (sous conditions)</strong></td><td>Armes blanches, bombes lacrymogènes < 100 ml, air comprimé entre 2 et 20 joules</td><td>Majorité (18 ans révolus)</td></tr>
+            </table>
+          </div>
+          <h4>Vocabulaire de l'agent — 4 définitions clés</h4>
+          <ul>
+            <li><strong>Acquérir :</strong> Devenir légalement propriétaire d'une arme (achat, don, héritage).</li>
+            <li><strong>Détenir :</strong> Avoir l'arme chez soi, dans un coffre-fort ou un lieu sécurisé.</li>
+            <li><strong>Porter :</strong> Avoir l'arme sur soi dans l'espace public, immédiatement utilisable. <em>Interdit aux particuliers.</em></li>
+            <li><strong>Transporter :</strong> Déplacer l'arme d'un point A à un point B. Elle doit être non immédiatement utilisable (sous housse, verrou de pontet, munitions séparées).</li>
+          </ul>
+          <div class="warning-box">
+            <strong>À retenir pour le terrain</strong>
+            <p>En tant qu'Agent de Sûreté, je n'ai le droit de porter aucune arme (même de catégorie D) sauf si ma mission spécifique le prévoit avec une autorisation préfectorale nominative. Une arme factice utilisée pour menacer est considérée comme une <strong>arme par imitation</strong> (Art. 132-75 CP).</p>
+          </div>
+          <div class="info-box"><p><em>« Je traite toujours une arme découverte comme si elle était chargée et réelle, même si elle ressemble à un jouet. La sécurité passe par la méfiance. »</em></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLES TABLE -->
+<section id="articles-table">
+  <div class="articles-inner">
+    <div class="reveal">
+      <div class="section-tag">Référence légale</div>
+      <h2 class="section-title">LES ARTICLES CITÉS</h2>
+    </div>
+    <div class="articles-tabs reveal">
+      <button class="tab-btn active" onclick="switchTab(this,'tab-csi')">CSI</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-cpp')">CPP</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-cp')">Code Pénal</button>
+      <button class="tab-btn" onclick="switchTab(this,'tab-civil')">Autres Codes</button>
+    </div>
+    <div id="tab-csi" class="tab-content active reveal">
+      <div class="table-wrapper">
+        <table>
+          <tr><th>Article</th><th>Titre / Référence principale</th></tr>
+          <tr><td>L611-1</td><td>Agents de sécurité privée (référence dans L613-2/3)</td></tr>
+          <tr><td>L613-1</td><td>Limite des lieux d'exercice (gardiennage)</td></tr>
+          <tr><td>L613-2</td><td>Sécurisation en cas de menace grave ou périmètre de protection</td></tr>
+          <tr><td>L613-3</td><td>Sécurisation des rassemblements (> 300 spectateurs)</td></tr>
+          <tr><td>L211-11</td><td>Service d'ordre affecté par l'organisateur</td></tr>
+          <tr><td>L226-1</td><td>Périmètre de protection</td></tr>
+          <tr><td>L251-2</td><td>Vidéoprotection — finalités autorisées</td></tr>
+          <tr><td>L435-1</td><td>Usage des armes par la police nationale</td></tr>
+          <tr><td>L511-1</td><td>Missions de la Police Municipale</td></tr>
+          <tr><td>R311-2</td><td>Catégories d'armes</td></tr>
+          <tr><td>R434-16</td><td>Palpation de sécurité (police)</td></tr>
+        </table>
+      </div>
+    </div>
+    <div id="tab-cpp" class="tab-content reveal">
+      <div class="table-wrapper">
+        <table>
+          <tr><th>Article</th><th>Titre / Référence principale</th></tr>
+          <tr><td>21 / 21-1 / 21-2</td><td>APJA — rôle, seconder les OPJ, rendre compte</td></tr>
+          <tr><td>53</td><td>Flagrance</td></tr>
+          <tr><td>54</td><td>Conservation des indices / Gel des lieux</td></tr>
+          <tr><td>62-2</td><td>Garde à Vue (GAV)</td></tr>
+          <tr><td>73</td><td>Appréhension en flagrance</td></tr>
+          <tr><td>78-2</td><td>Contrôle d'identité</td></tr>
+          <tr><td>78-3</td><td>Vérification d'identité</td></tr>
+          <tr><td>78-6</td><td>Relevé d'identité (Police Municipale)</td></tr>
+          <tr><td>803</td><td>Menottes et moyens d'entrave</td></tr>
+        </table>
+      </div>
+    </div>
+    <div id="tab-cp" class="tab-content reveal">
+      <div class="table-wrapper">
+        <table>
+          <tr><th>Article</th><th>Titre / Référence principale</th></tr>
+          <tr><td>121-1</td><td>Responsabilité pénale (propre fait)</td></tr>
+          <tr><td>121-4 / 121-5 / 121-6 / 121-7</td><td>Auteur, tentative, complice puni comme l'auteur, complicité</td></tr>
+          <tr><td>122-5</td><td>Légitime défense (personnes et biens)</td></tr>
+          <tr><td>122-6</td><td>Légitime défense automatique (présomption)</td></tr>
+          <tr><td>122-7</td><td>État de nécessité</td></tr>
+          <tr><td>132-75</td><td>Définition d'une arme</td></tr>
+          <tr><td>222-13</td><td>Violences volontaires (ex. VIF)</td></tr>
+          <tr><td>311-1</td><td>Le vol</td></tr>
+          <tr><td>433-5</td><td>Outrage à agent</td></tr>
+          <tr><td>434-4</td><td>Entrave à la manifestation de la vérité</td></tr>
+          <tr><td>446-1</td><td>Vente à la sauvette</td></tr>
+          <tr><td>R634-2</td><td>Dépôt sauvage d'ordures</td></tr>
+        </table>
+      </div>
+    </div>
+    <div id="tab-civil" class="tab-content reveal">
+      <div class="table-wrapper">
+        <table>
+          <tr><th>Code</th><th>Article</th><th>Titre / Référence principale</th></tr>
+          <tr><td>Code Civil</td><td>1240</td><td>Responsabilité civile — « qui casse, paye »</td></tr>
+          <tr><td>Code de la Route</td><td>R417-3</td><td>Stationnement Zone Bleue</td></tr>
+          <tr><td>Code de la Route</td><td>R417-12</td><td>Stationnement abusif (> 7 jours)</td></tr>
+          <tr><td>Code de la Défense</td><td>L2331-1</td><td>Catégories d'armes (référence croisée)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section id="conclusion">
+  <div class="conclusion-inner">
+    <div class="reveal">
+      <div class="section-tag" style="justify-content:center;">Conclusion</div>
+      <h2 class="section-title">PRÊT POUR<br>LE SERVICE</h2>
+      <p style="color:var(--gray);font-size:0.95rem;margin-top:1rem;">Au terme de ce manuel, j'ai désormais entre les mains l'ensemble des connaissances, des procédures et des repères juridiques pour exercer mon futur métier avec <strong style="color:var(--accent);">DISCERNEMENT</strong>, <strong style="color:var(--accent);">COMPÉTENCE</strong> et <strong style="color:var(--accent);">RESPONSABILITÉ</strong>.</p>
+    </div>
+    <div class="principles reveal">
+      <div class="principle">
+        <div class="principle-num">1</div>
+        <div class="principle-text"><strong>Prévenir</strong> vaut mieux qu'intervenir.</div>
+      </div>
+      <div class="principle">
+        <div class="principle-num">2</div>
+        <div class="principle-text"><strong>Dissuader</strong> par ma présence et mon professionnalisme est ma plus belle victoire.</div>
+      </div>
+      <div class="principle">
+        <div class="principle-num">3</div>
+        <div class="principle-text"><strong>Intervenir</strong> uniquement quand c'est nécessaire, avec une force strictement proportionnée.</div>
+      </div>
+      <div class="principle">
+        <div class="principle-num">4</div>
+        <div class="principle-text"><strong>Documenter</strong> chaque fait avec précision : mon écriture est ma meilleure protection juridique.</div>
+      </div>
+      <div class="principle" style="grid-column: 1 / -1;">
+        <div class="principle-num">5</div>
+        <div class="principle-text"><strong>Travailler en équipe</strong> : la sûreté est une chaîne dont je suis un maillon essentiel, jamais isolé.</div>
+      </div>
+    </div>
+    <div class="engage-block reveal">
+      Sois fier de ce que tu apprends.<br>
+      Sois irréprochable dans ce que tu fais.<br>
+      Sois un agent de sûreté exemplaire.
+    </div>
+    <div class="closing-quote reveal">
+      « La sûreté n'est pas qu'un métier, c'est une vocation qui s'exerce avec rigueur, humilité et constance. »
+    </div>
+    <div style="margin-top:2rem;font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;color:rgba(138,154,181,0.6);letter-spacing:1px;" class="reveal">
+      Ça c'est mon manuel,<br>
+      Il y en a beaucoup comme celui-là, mais lui c'est le mien,<br>
+      <strong style="color:rgba(138,154,181,0.8);">Mon manuel c'est mon vrai copain</strong>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Lycée François Arago</strong> · Manuel de cours Sûreté · Formation professionnelle · Tous droits réservés
+</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+      }
+    });
+  }, { threshold: 0.05 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Toggle article accordion
+  function toggleArticle(header) {
+    const block = header.closest('.article-block');
+    block.classList.toggle('open');
+    const body = block.querySelector('.article-body');
+    body.style.display = block.classList.contains('open') ? 'block' : 'none';
+  }
+
+  // Scroll to fiche
+  function scrollToFiche(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  // Tab switching
+  function switchTab(btn, tabId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(tabId).classList.add('active');
+  }
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.background = window.scrollY > 40
+      ? 'rgba(10,14,26,0.97)' : 'rgba(10,14,26,0.92)';
+  });
+</script>
+</body>
+</html>
